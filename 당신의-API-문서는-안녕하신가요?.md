@@ -53,9 +53,9 @@ _개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 
 
 ![wrapper-structure](https://user-images.githubusercontent.com/4476469/67156168-06e63d00-f356-11e9-8f0e-6c6447a2c575.png)
 
-마지막으로 정적 사이트 생성기로 어떤 것을 사용할지 결정할 일이 남았고, [GatsbyJS](https://www.gatsbyjs.org/)와 [Docusaurus](https://docusaurus.io)가 후보에 올랐다. 둘 다 컨트리뷰션이 굉장히 활발한 오픈 소스로, 템플릿을 만들 때 React를 사용하여 컴포넌트 개발이 가능하다. 또한 CLI 및 옵션 설정으로 페이지 생성과 배포가 쉬운 점이 공통된 장점으로 꼽힌다.
+마지막으로 정적 사이트 생성기로 어떤 것을 사용할지 결정할 일이 남았고, [Gatsby](https://www.gatsbyjs.org/)와 [Docusaurus](https://docusaurus.io)가 후보에 올랐다. 둘 다 컨트리뷰션이 굉장히 활발한 오픈 소스로, 템플릿을 만들 때 React를 사용하여 컴포넌트 개발이 가능하다. 또한 CLI 및 옵션 설정으로 페이지 생성과 배포가 쉬운 점이 공통된 장점으로 꼽힌다.
 
-Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용이해서 문서화 도구로 더 적합해 보였지만 UI 확장이 제한적이었다. 무엇보다 문서 내에서 사용되는 데이터는 마크다운만 가능하기 때문에 우리가 원하는 디자인으로 문서를 만들기 어려웠다. 이러한 이유에서 최종적으로 TOAST UI Doc에서 사용할 정적 사이트 생성기는 GatsbyJS로 선택되었다.
+Docusaurus가 Gatsby 문서에 대한 버저닝이라던지 CI 설정이 용이해서 문서화 도구로 더 적합해 보였지만 UI 확장이 제한적이었다. 무엇보다 문서 내에서 사용되는 데이터는 마크다운만 가능하기 때문에 우리가 원하는 디자인으로 문서를 만들기 어려웠다. 이러한 이유에서 최종적으로 TOAST UI Doc에서 사용할 정적 사이트 생성기로 Gatsby를 선택하였다(Gatsby에 대한 자세한 설명은 뒤에서 한다).
 
 이로써 우리는 TOAST UI JSDoc Template을 대신할 새 문서화 도구를 만들게 되었고, TOAST UI Doc(패키지명: `@toast-ui/doc`)이라는 이름으로 프로젝트를 시작하게 되었다.
 
@@ -71,12 +71,13 @@ Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용�
 
 ### 높은 가독성
 
-TOAST UI Doc이 만들어진 결정적 계기는 바로 디자인 개선 때문이었다. API 문서의 가장 중요한 역할은 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있도록 하는 것이다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc을 사용 전후를 비교한 것이다. 차이가 느껴지는가?
+TOAST UI Doc이 만들어진 결정적 계기는 바로 디자인 개선 때문이었다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc을 사용 전후를 비교한 것이다. 차이가 느껴지는가?
 
 * TOAST UI JSDoc Template 사용
 
 * TOAST UI Doc 사용
 
+API 문서는 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있도록 만들어져야 한다. 폰트 크기나 색상 변경만으로 가독성 문제를 해결하지 못하는 부분이 있다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI ㄱㅜㅅㅓㅇㄷㅗ 고려되어 있어야 한다. TOAST UI Doc에서는 이러한 이슈들이 해결되었다.
 
 #### LNB
 
