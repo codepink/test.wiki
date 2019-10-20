@@ -9,7 +9,7 @@ NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해
 
 ## TOAST UI Doc의 시작
 
-TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들은 API 문서를 생성할 때 TOAST UI JSDoc Template을 사용했었다. 아래 이미지는 API 문서가 생성되는 과정을 그려본 것이다.
+TOAST UI Doc이 출시되기 전까지, TOAST UI의 제품들은 API 문서를 생성할 때 TOAST UI JSDoc Template을 사용했었다. 아래 이미지는 API 문서가 생성되는 과정을 그려본 것이다.
 
 ![tui-jsdoc-template-structure](https://user-images.githubusercontent.com/4476469/67154706-12c50580-f33c-11e9-8d47-80e40b39630d.png)
 
