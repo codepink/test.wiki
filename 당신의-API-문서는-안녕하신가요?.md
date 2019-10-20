@@ -108,7 +108,7 @@ TOAST UI Doc이 만들어진 배경, 장점 등을 알아보았으니 이제는 
 
 ### 설치 및 환경 설정
 
-먼저 TOAST UI Doc을 npm 글로벌로 설치한다.
+먼저, TOAST UI Doc을 npm 글로벌로 설치한다.
 
 ```sh
 $ npm install -g @toast-ui/doc
@@ -125,7 +125,7 @@ project/
 
 ### JSDoc 작성
 
-TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서 JSDoc을 파싱하여 JSON 데이터로 가공된다. API 정보에 맞게 [JSDoc](https://jsdoc.app/index.html)을 작성한다. 
+TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서 JSDoc을 파싱하여 JSON 데이터로 가공된다. API 정보에 맞게 [JSDoc](https://jsdoc.app/index.html)을 작성한다. 아래 예제에서는 `getValue` 함수의 파라미터 및 리턴 값 정보가 생성될 것이다.
 
 ```js
 /**
@@ -139,6 +139,17 @@ function getValue(foo) {
 ```
 
 ### 문서 생성
+
+TOAST UI Doc은 문서를 편리하게 생성할 수 있도록 CLI를 제공한다. `tuidoc` 명령어를 실행하면 문서를 생성하고, `--serve` 옵션을 사용하면 생성된 문서를 로컬 서버에서 확인할 수 있다. `package.json`에 다음과 같이 스크립트를 추가한다.
+
+```
+{
+  "scripts" : {
+    "doc:serve" : "tuidoc --serv",
+    "doc" : "tuidoc"
+  }
+}
+```
 
 어떤가? 간단하지 않은가?
 
