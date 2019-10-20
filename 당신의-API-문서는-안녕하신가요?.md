@@ -95,8 +95,7 @@ LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분�
 
 [깃헙 퍼머넌트 링크](https://help.github.com/en/articles/getting-permanent-links-to-files)는 각 API 정보 영역의 오른쪽 상단에 노출되며, JSDoc이 작성된 파일과 위치를 깃헙 리포지터리로 링크해준다. JSDoc이 작성된 API 구현 코드를 확인할 때 유용하다.
 
-![permalink](https://user-images.githubusercontent.com/4476469/67160665-5a747d00-f38e-11e9-9dfc-dc3c6ca713cf.png)
-
+![permalink](https://user-images.githubusercontent.com/4476469/67160665-5a747d00-f38e-11e9-9dfc-dc3c6ca713cf.png) 
 
 ### Gatsby 사용
 
