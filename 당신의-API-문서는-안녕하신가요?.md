@@ -38,7 +38,7 @@ NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해
 
 TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들은 API 문서를 생성할 때 tui-jsdoc-template을 사용했었다. 아래 이미지는 API 문서가 생성되는 과정을 그려본 것이다.
 
-![tui-jsdoc-template-structure.png](/files/2591548193823533384)
+![tui-jsdoc-template-structure](https://user-images.githubusercontent.com/4476469/67154706-12c50580-f33c-11e9-8d47-80e40b39630d.png)
 
 tui-jsdoc-template은 문서화 도구가 아니라 'JSDoc 문서 템플릿'이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. JSDoc 설정 파일에서 tui-jsdoc-template을 템플릿으로 지정하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)을 사용하게 된다. tui-jsdoc-template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
 
@@ -51,7 +51,7 @@ tui-jsdoc-template은 기본 템플릿보다 다양한 기능을 제공한다는
 
 tui-jsdoc-template은 디자인보다 관리 이슈부터 먼저 해결해야 했고, 이 시점에 JSDoc의 대안이 될 수 있는 다른 도구들도 찾아보게 되었다. 자바스크립트 문서화 도구는 생각보다 꽤 많았다. 아래 이미지는 [Slant 사이트에서 자바스크립트 문서화 도구의 인기 순위를 비교](https://www.slant.co/topics/5104/~javascript-documentation-tools)한 것이다. (2018년 7월 기준 비교)
 
-![differ1.png](/files/2592036220815398251)
+![differ1](https://user-images.githubusercontent.com/4476469/67154716-26706c00-f33c-11e9-8aab-d9c28336f723.png)
 
 부동의 1위는 JSDoc이였다. 이 랭킹 목록에서 JSDoc을 제외한 다른 도구들을 검토해보았지만, 다음 3가지 조건을 모두 만족하는 도구는 거의 없었다.
 
@@ -61,18 +61,18 @@ tui-jsdoc-template은 디자인보다 관리 이슈부터 먼저 해결해야 �
 
 [YUIDoc](https://github.com/yui/yuidoc), [ESDoc](https://github.com/esdoc/esdoc) 정도였지만 이 도구들마저도 JSDoc 등장과 함께 유명세를 잃어버린 것들이었다. 다행히 이 때 새로운 도구가 눈에 들어왔다. [npm 다운로드 수치를 비교한 지표](https://www.npmtrends.com/documentation-vs-esdoc-vs-jsdoc-vs-yuidocjs)를 살펴보던 중, [documentation.js](https://github.com/documentationjs/documentation)를 발견하게 되었다.
 
-![differ2.png](/files/2592078147033730394)
+![differ2](https://user-images.githubusercontent.com/4476469/67154717-2bcdb680-f33c-11e9-80f3-660b0e786cb8.png)
+
 
 
 ### documentation.js의 등장
 
 documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. documentation.js에서 눈에 띄는 기능들은 다음과 같았다.
-
 * ES5, ES2017, JSX, Vue, Flow 타입을 지원한다.
 * JSDoc 파싱 데이터를 마크다운, JSON 타입으로 제공한다.
 * 노드 환경에서 사용할 수 있는 사용자 API를 제공한다.
 
-충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. 
+기능면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. 일단 documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있었다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 선택의 기로에 섰다. 있는 어차피 이미 다 만들어진 기능들인데, tui-doc-template에서 디자인만 업데이트해서 쓰자 vs 공수를 들이더라도 다시 새롭게 잘 만들어보자. 당신의 선택은?
 
 
 ### 랩퍼를 만들어보자
