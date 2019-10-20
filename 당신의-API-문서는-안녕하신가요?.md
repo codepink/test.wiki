@@ -75,7 +75,7 @@ _개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 
 
 이때 **정적 사이트 생성기(Static Site Generator)** 가 떠올랐다. 정적 사이트는 정적 웹 페이지(Static Web Page)로 구성된 사이트 즉, HTML, CSS, JavaScript로만 만들어진 사이트를 말한다. 이 정적 사이트를 생성하는 도구가 정적 사이트 생성기다. 정적 사이트 생성기를 사용하면 문서화 도구처럼 HTML로 결과물을 얻을 수 있고 템플릿도 직접 개발할 수 있다. [깃헙 페이지(GitHub Pages)](https://pages.github.com/)에 익숙한 사람들이라면, 정적 사이트 생성기로 [Jekyll](https://jekyllrb.com/)을 가장 많이 사용해보았을 것이다. 최근에는 다양한 정적 사이트 생성기가 오픈 소스로 제공되고 있고 컨티리뷰션도 활발하다. 우리는 정적 사이트 생성기를 내장해 자바스크립트 API 문서를 생성할 수 있는 랩퍼(Wrapper)를 만들기로 했다.
 
-랩퍼의 구조를 정리해보면 다음과 같다.
+이 랩퍼의 구조를 정리해보면 다음과 같다.
 
 ![wrapper-structure](https://user-images.githubusercontent.com/4476469/67156168-06e63d00-f356-11e9-8f0e-6c6447a2c575.png)
 
