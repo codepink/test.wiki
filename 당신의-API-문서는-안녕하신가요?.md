@@ -104,21 +104,24 @@ LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분�
 
 ## TOAST UI Doc 사용 방법
 
-TOAST UI Doc이 만들어진 배경, 장점 등을 알아보았으니 이제는 직접 사용해보자. TOAST UI Doc 사용 방법은 간단하다. 먼저 npm으로 글로벌 설치를 한다.
+### 설치 및 환경 설정
+
+TOAST UI Doc이 만들어진 배경, 장점 등을 알아보았으니 이제는 직접 사용해보자. TOAST UI Doc 사용 방법은 간단하다. 먼저 npm 글로벌 설치를 한다.
 
 ```sh
 $ npm install -g @toast-ui/doc
 ```
 
-다음은 문서를 생성할 프로젝트 폴더로 이동해 루트 위치에 환경 설정 파일(`tuidoc.config.json`)을 생성한다.
+다음은 문서를 생성할 프로젝트 폴더로 이동해, 루트 위치에 환경 설정 파일(`tuidoc.config.json`)을 생성한다. 이 환경 설정 파일에 문서를 생성할 때 필요한 정보를 설정한다. 각 옵션에 대한 설명과 값 정보는 [링크](https://github.com/nhn/toast-ui.doc#setting-options-in-config-files)를 참조한다.
 
 ```
 project/
-├─ ...
-├─ package.json
-└─ tuidoc.config.json
+  ├─ ...
+  ├─ package.json
+  └─ tuidoc.config.json
 ```
 
+어떤가? 굉장히 쉽지 않은가?
 
 
 ## 맺음말
