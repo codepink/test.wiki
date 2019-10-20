@@ -35,7 +35,7 @@ TOAST UI JSDoc Template은 기본 템플릿보다 다양한 기능을 제공한�
 
 ![differ2](https://user-images.githubusercontent.com/4476469/67154717-2bcdb680-f33c-11e9-80f3-660b0e786cb8.png)
 
-### documentation.js의 등장
+### documentation.js의 발견
 
 documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. documentation.js에서 눈에 띄는 기능들은 다음과 같았다.
 
