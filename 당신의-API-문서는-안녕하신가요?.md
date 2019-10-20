@@ -76,9 +76,21 @@ Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용�
 
 ### 높은 가독성
 
-TOAST UI Doc을 만들게 된 결정적 이유는 바로 디자인 개선 때문이었다.
+TOAST UI Doc이 만들어진 결정적 계기는 바로 디자인 개선 때문이었다. API 문서의 역할ㅇㅡㄴ문서를 통해 개발자가 얻고자 하는 정보를 쉽게 파악할 수 있도록 하는 것이 API 문서의 역할이다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc을 사용 전후를 비교한 것이다. 차이가 느껴지는가?
 
-아래 이미지는 TOAST UI Docㅇ ㅇㅜㄹ
+* TOAST UI JSDoc Template 사용
+
+* TOAST UI Doc 사용
+
+#### LNB
+
+#### 상세 페이지
+
+#### 퍼머 링크
+
+퍼머 링크(Permalink)는
+
+
 
 ## 맺음말
 
