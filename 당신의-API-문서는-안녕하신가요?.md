@@ -96,6 +96,8 @@ LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분�
 
 ![permalink](https://user-images.githubusercontent.com/4476469/67160665-5a747d00-f38e-11e9-9dfc-dc3c6ca713cf.png) 
 
+이 외에도 메뉴 하이라이팅, 아이콘 메서드 타입으로 강조 등 세부적인 것들에 신경을 써서 이전의 문서보다 빠르고 쉽게 API를 파악할 수 있을 것이다.
+
 ### Gatsby 사용
 
 앞서 설명했듯이, TOAST UI Doc은 정적 사이트 생성기로 Gatsby를 랩핑해서 사용하고 있다. 
