@@ -39,17 +39,17 @@ TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들�
 
 TOAST UI JSDoc Template은 문서화 도구가 아니라 'JSDoc 문서 템플릿'이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. [JSDoc 설정 파일에서 템플릿으로 `tui-jsdoc-template`을 지정](https://jsdoc.app/about-configuring-default-template.html)하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)을 사용하게 된다. TOAST UI JSDoc Template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
 
-tui-jsdoc-template은 기본 템플릿보다 다양한 기능을 제공한다는 점에서 좋은 반응을 얻었지만(JSDoc 깃헙 리드미에 링크되기도 했다!), _가독성이 떨어져서 API를 보기 힘들다_ 는 의견이 종종 제보되었다. 우리는 이 문제를 해결하기 위해 tui-jsdoc-template의 디자인을 개선하기로 했다.
+TOAST UI JSDoc Template은 기본 템플릿보다 다양한 기능을 제공한다는 점에서 좋은 반응을 얻었지만(JSDoc 깃헙 리드미에 링크되기도 했다!), _가독성이 떨어져서 API를 보기 힘들다_ 는 의견이 종종 제보되었다. 우리는 이 문제를 해결하기 위해 TOAST UI JSDoc Template의 디자인을 개선하기로 했다.
 
 ### 이대로 사용해도 괜찮을까?
 
-디자인 개선 작업을 진행하기 전, tui-jsdoc-template을 살펴보았다. tui-jsdoc-template에서 몇 가지 문제점들이 보였다. JSDoc 기본 템플릿을 확장한 형태다보니 JSDoc 모듈 의존 코드가 많고 복잡했다. 그래서 기능을 추가하거나 변경할 때 JSDoc 동작 원리와 구조를 이해하기 위한 학습 비용이 컸다. 또한 JSDoc에서 [Taffy](http://taffydb.com/working_with_data.html) 타입의 파싱 데이터 처리, 템플릿 파일(`*.tmpl`)을 사용하는 구조는 tui-jsdoc-template의 유지보수를 어렵게 만들었다.
+디자인 개선 작업을 진행하기 전, TOAST UI JSDoc Template을 살펴보았다. 몇 가지 문제점들이 보였다. JSDoc 기본 템플릿을 확장한 형태다보니 JSDoc 모듈 의존 코드가 많고 복잡했다. 그래서 기능을 추가하거나 변경할 때 JSDoc 동작 원리와 구조를 이해하기 위한 학습 비용이 컸다. 또한 JSDoc에서 [Taffy](http://taffydb.com/working_with_data.html) 타입의 파싱 데이터 처리, 템플릿 파일(`*.tmpl`)을 사용하는 구조는 TOAST UI JSDoc Template의 유지보수를 어렵게 만들었다.
 
-tui-jsdoc-template은 디자인보다 관리 이슈부터 먼저 해결해야 했고, 이 시점에 JSDoc의 대안이 될 수 있는 다른 도구들도 찾아보게 되었다. 자바스크립트 문서화 도구는 생각보다 꽤 많았다. 아래 이미지는 [자바스크립트 문서화 도구의 인기 순위를 비교](https://www.slant.co/topics/5104/~javascript-documentation-tools)한 것이다. (2018년 7월 기준 비교)
+결국 디자인보다 관리 이슈부터 먼저 해결해야 했고, 이 시점에 JSDoc의 대안이 될 수 있는 다른 도구들도 찾아보게 되었다. 자바스크립트 문서화 도구의 종류는 생각보다 많았다. 아래 이미지는 [자바스크립트 문서화 도구의 인기 순위를 비교](https://www.slant.co/topics/5104/~javascript-documentation-tools)한 것이다. (2018년 7월 기준 비교)
 
 ![differ1](https://user-images.githubusercontent.com/4476469/67154716-26706c00-f33c-11e9-8aab-d9c28336f723.png)
 
-부동의 1위는 JSDoc이였다. 이 랭킹 목록에서 JSDoc을 제외한 다른 도구들을 검토해보았지만, 다음 3가지 조건을 모두 만족하는 도구를 찾기는 힘들었다.
+부동의 1위는 JSDoc이였다. 이 랭킹 목록에서 JSDoc을 제외한 다른 도구들을 검토해보았지만, 다음 3가지 조건을 모두 만족하는 도구를 찾는건 힘들었다.
 
 1. [JSDoc 주석](https://jsdoc.app)을 파싱할 수 있어야 한다.
 2. 템플릿을 제공하며 확장 가능해야 한다.
@@ -67,13 +67,13 @@ documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. docum
 * JSDoc 파싱 데이터를 마크다운, JSON으로 제공한다.
 * 노드 환경에서 사용할 수 있는 사용자 API를 제공한다.
 
-기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어져 있는 기능들인데 디자인만 업데이트해서 쓸 것인가, 아니면 공수가 들더라도 다시 잘 만들어볼 것인가? 선택의 기로에 섰다.
+기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 UI가 TOAST UI JSDoc Template과 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 TOAST UI JSDoc Template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어져 있는 기능들인데 디자인만 업데이트해서 쓸 것인가, 아니면 공수가 들더라도 다시 잘 만들어볼 것인가? 선택의 기로에 섰다.
 
 ### TOAST UI Doc의 탄생
 
-_개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 템플릿에 기능만 추가한다고 해서 기존에 tui-jsdoc-template이 가지고 있던 문제가 해결될 것 같지는 않았다. 컴포넌트 단위의 기능들도 더 쉽게 개발하고 싶었다. 위에서 소개한 documentation.js의 기능 중, JSDoc 파싱 데이터를 JSON으로 제공한다는 점에 주목했다. 파싱 데이터도 준비되어 있으니, 기본 템플릿에 덜 종속적인 방식으로 기능들을 추가하고 문서를 만들어낼 방법만 찾으면 되었다.
+_개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 템플릿에 기능만 추가한다고 해서 기존에 TOAST UI JSDoc Template이 가지고 있던 문제가 해결될 것 같지는 않았다. 컴포넌트 단위의 기능들도 더 쉽게 개발하고 싶었다. 위에서 소개한 documentation.js의 기능 중, JSDoc 파싱 데이터를 JSON으로 제공한다는 점에 주목했다. 파싱 데이터도 준비되어 있으니, 기본 템플릿에 덜 종속적인 방식으로 기능들을 추가하고 문서를 만들어낼 방법만 찾으면 되었다.
 
-이때 **정적 사이트 생성기(Static Site Generator)** 가 떠올랐다. 정적 사이트는 정적 웹 페이지(Static Web Page)로 구성된 사이트 즉, HTML, CSS, JavaScript로만 만들어진 사이트를 말한다. 이 정적 사이트를 생성하는 도구가 정적 사이트 생성기다. 정적 사이트 생성기를 사용하면 문서화 도구처럼 HTML로 결과물을 얻을 수 있고 템플릿도 직접 개발할 수 있다. [깃헙 페이지(GitHub Pages)](https://pages.github.com/)에 익숙한 사람들이라면, 정적 사이트 생성기로 [Jekyll](https://jekyllrb.com/)을 가장 많이 사용해보았을 것이다. 최근에는 스마트한 정적 사이트 생성기들이 제공되고 활발한 오픈 소스 활동을 하고 있다. 우리는 정적 사이트 생성기를 내장해 자바스크립트 API 문서를 생성할 수 있는 랩퍼(Wrapper)를 만들기로 했다.
+이때 **정적 사이트 생성기(Static Site Generator)** 가 떠올랐다. 정적 사이트는 정적 웹 페이지(Static Web Page)로 구성된 사이트 즉, HTML, CSS, JavaScript로만 만들어진 사이트를 말한다. 이 정적 사이트를 생성하는 도구가 정적 사이트 생성기다. 정적 사이트 생성기를 사용하면 문서화 도구처럼 HTML로 결과물을 얻을 수 있고 템플릿도 직접 개발할 수 있다. [깃헙 페이지(GitHub Pages)](https://pages.github.com/)에 익숙한 사람들이라면, 정적 사이트 생성기로 [Jekyll](https://jekyllrb.com/)을 가장 많이 사용해보았을 것이다. 최근에는 다양한 정적 사이트 생성기가 오픈 소스로 제공되고 있고 컨티리뷰션도 활발하다. 우리는 정적 사이트 생성기를 내장해 자바스크립트 API 문서를 생성할 수 있는 랩퍼(Wrapper)를 만들기로 했다.
 
 
 ![wrapper-structure](https://user-images.githubusercontent.com/4476469/67155860-c5ec2980-f351-11e9-88b8-9b60773c9bed.PNG)
