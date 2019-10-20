@@ -76,7 +76,6 @@ TOAST UI Doc이 만들어진 결정적 계기는 바로 디자인 개선 때문�
 * TOAST UI JSDoc Template 사용
 <img width="1437" alt="tui-grid-before" src="https://user-images.githubusercontent.com/4476469/67159233-07de9500-f37d-11e9-9d85-396e361609a6.png">
 
-
 * TOAST UI Doc 사용
 
 <img width="1438" alt="tui-grid-after" src="https://user-images.githubusercontent.com/4476469/67159232-0614d180-f37d-11e9-8442-6d8514967c06.png">
