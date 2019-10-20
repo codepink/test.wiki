@@ -31,7 +31,7 @@ TOAST UI JSDoc Template은 기본 템플릿보다 다양한 기능을 제공한�
 2. 템플릿을 제공하며 확장 가능해야 한다.
 3. 6개월 이내 커밋 활동이 있어야 한다.
 
-[YUIDoc](https://github.com/yui/yuidoc), [ESDoc](https://github.com/esdoc/esdoc) 정도였지만 이 도구들마저도 JSDoc 등장과 함께 유명세를 잃어버린 것들이었다. 다행히 이 때 새로운 도구가 눈에 들어왔다. [npm 다운로드 수치를 비교한 지표](https://www.npmtrends.com/documentation-vs-esdoc-vs-jsdoc-vs-yuidocjs)를 살펴보던 중, [documentation.js](https://github.com/documentationjs/documentation)를 발견하게 되었다.
+[YUIDoc](https://github.com/yui/yuidoc), [ESDoc](https://github.com/esdoc/esdoc) 정도였지만 이 도구들마저도 JSDoc 등장과 함께 유명세를 잃어버린 것들이었다. 때마침 새로운 도구가 눈에 들어왔다. [npm 다운로드 수치를 비교한 지표](https://www.npmtrends.com/documentation-vs-esdoc-vs-jsdoc-vs-yuidocjs)를 살펴보던 중, [documentation.js](https://github.com/documentationjs/documentation)를 발견하게 되었다.
 
 ![differ2](https://user-images.githubusercontent.com/4476469/67154717-2bcdb680-f33c-11e9-80f3-660b0e786cb8.png)
 
