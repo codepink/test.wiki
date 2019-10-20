@@ -110,6 +110,14 @@ TOAST UI Doc이 만들어진 배경, 장점 등을 알아보았으니 이제는 
 $ npm install -g @toast-ui/doc
 ```
 
+다음은 문서를 생성할 프로젝트 폴더로 이동해 루트 위치에 환경 설정 파일(`tuidoc.config.json`)을 생성한다.
+
+```
+project/
+├─ ...
+├─ package.json
+└─ tuidoc.config.json
+```
 
 
 
