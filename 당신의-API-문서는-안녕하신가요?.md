@@ -8,16 +8,6 @@
 * [x] TOAST UI Doc에서 도움 받은 기술들
     * [x] documentation.js
     * [x] Gatsby
-* TOAST UI Doc을 사용하면 좋은 점
-    * 가독성 높은 UI
-        * JSDoc 타입에 따라 LNB를 구성하여 API를 쉽게 확인할 수 있다.
-    * Examples 페이지 제공
-        * 사용자가 라이브러리 동작을 체험해볼 수 있다.
-    * Gatsby를 사용해서 얻은 이득들
-        * SPA
-        * 편리한 빌드
-* 맺음말
-    * TOAST UI Doc을 한 번 사용해서 API 문서를 안녕하게 만들어 보세요.
 
 
 # 당신의 API 문서는 안녕하신가요?
