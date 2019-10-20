@@ -79,6 +79,8 @@ _개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 
 
 ![wrapper-structure](https://user-images.githubusercontent.com/4476469/67156168-06e63d00-f356-11e9-8f0e-6c6447a2c575.png)
 
+이제 정적 사이트 생성기로 어떤 것을 사용할지 결정할 차례다.
+
 그리하여 TOAST UI Doc(패키지명: `@toast-ui/doc`)이라는 이름으로 새로운 자바스크립트 문서화 도구가 탄생하게 되었다.
 
 ![@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67156283-65f88180-f357-11e9-9e04-36f08acb9a31.png)
