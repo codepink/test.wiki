@@ -62,11 +62,6 @@ Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용�
 ![@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67158211-415cd380-f370-11e9-8ddf-c1f468979cc3.png)
 
 
-## TOAST UI Doc 주요 기능들
-
-
-
-
 ## TOAST UI Doc 사용 방법
 
 
