@@ -1,0 +1,78 @@
+## 꼭지
+
+* [x] 개요
+* [x] TOAST UI Doc 개발 배경
+    * [x] 이대로 사용해도 괜찮을까?
+    * [ ] documentation.js의 등장
+    * 랩퍼를 만들어보는건 어떨까?
+        * 정적 사이트 제너레이터 도구 비교
+        * 개발 방향 결정 -> 랩퍼를 만들기로 했다.
+* TOAST UI Doc 탄생 과정
+    * 구조 및 레이아웃(설계)
+    * TOAST UI Doc에서 도움을 받은 기술들
+        * documentation.js
+        * Gatsby
+* TOAST UI Doc을 사용하면 좋은 점
+    * 가독성 높은 UI
+        * JSDoc 타입에 따라 LNB를 구성하여 API를 쉽게 확인할 수 있다.
+    * Examples 페이지 제공
+        * 사용자가 라이브러리 동작을 체험해볼 수 있다.
+    * Gatsby를 사용해서 얻은 이득들
+        * SPA
+        * 편리한 빌드
+* 맺음말
+    * TOAST UI Doc을 한 번 사용해서 API 문서를 안녕하게 만들어 보세요.
+
+
+# 당신의 API 문서는 안녕하신가요?
+
+## 개요
+
+이 글을 읽고 있는 개발자라면 적어도 한 번쯤 API 문서를 작성해 본 경험이 있으리라 생각한다. "오전까지 100개 함수에 대한 API 문서를 만들어주세요."라는 업무가 주어졌다고 가정해보자. 이 때 어떤 그림이 그려지는가? 워드 또는 엑셀을 실행하고, 테이블을 추가하고, 소스 코드를 들여다보며 열심히 API 정보를 입력하고 있는 모습이 떠올랐는가? 문서화 도구를 사용해 보았고 문서화 도구가 주는 이점을 잘 알고 있는 이들이라면, 이런 상상은 절대 하고 싶지 않을 것이다.
+
+대체 여기서 말하는 **문서화 도구**는 무엇일까? 문서화 도구(Documentation Generator)란, 소스 파일에 작성된 주석을 파싱하여 클래스, 메서드 등 API 정보를 HTML 문서로 생성해주는 도구를 지칭한다. 개발 중인 코드에 주석이 잘 작성되어 있다면, 문서화 도구가 제공하는 명령어 한 줄만으로 _불필요한 핸드메이드 작업_ 을 피할 수 있다. 자바의 [Javadoc](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html), 파이썬의 [Sphinx](http://www.sphinx-doc.org/en/master/) 등이 문서화 도구에 해당한다. 당연히 자바스크립트를 위한 문서화 도구도 존재한다. 잘 알려진 자바스크립트 문서화 도구로는 [JSDoc](https://github.com/jsdoc/jsdoc)이 있다.
+
+NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [tui-jsdoc-template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 tui-jsdoc-template과 닮은 듯 보이지만, 개발 및 관리 관점에서 더 나은 "자바스크립트 문서화 도구"를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리잡길 바라는 마음으로 이 글을 시작해보겠다.
+
+## TOAST UI Doc 개발 배경
+
+TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들은 API 문서를 생성할 때 tui-jsdoc-template을 사용했었다. 아래 이미지는 API 문서가 생성되는 과정을 그려본 것이다.
+
+![tui-jsdoc-template-structure.png](/files/2591548193823533384)
+
+tui-jsdoc-template은 문서화 도구가 아니라 'JSDoc 문서 템플릿'이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. JSDoc 설정 파일에서 tui-jsdoc-template을 템플릿으로 지정하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)을 사용하게 된다. tui-jsdoc-template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
+
+tui-jsdoc-template은 기본 템플릿보다 다양한 기능을 제공한다는 점에서 좋은 반응을 얻었지만(JSDoc 깃헙 리드미에 링크되기도 했다!), _가독성이 떨어져서 API를 보기 힘들다_ 는 의견이 종종 제보되었다. 우리는 이 문제를 해결하기 위해 tui-jsdoc-template의 디자인을 개선하기로 했다.
+
+
+### 이대로 사용해도 괜찮을까?
+
+디자인 개선 작업을 진행하기 전, tui-jsdoc-template을 살펴보았다. tui-jsdoc-template에서 몇 가지 문제점들이 보였다. JSDoc 기본 템플릿을 확장한 형태다보니 JSDoc 모듈 의존 코드가 많고 복잡했다. 그래서 기능을 추가하거나 변경할 때 JSDoc 동작 원리와 구조를 이해하기 위한 학습 비용이 컸다. 또한 JSDoc에서 [TaffyDB](http://taffydb.com/working_with_data.html) 타입의 파싱 데이터 처리, 템플릿 파일(`*.tmpl`)을 사용하는 구조는 tui-jsdoc-template의 유지보수를 어렵게 만들었다.
+
+tui-jsdoc-template은 디자인보다 관리 이슈부터 먼저 해결해야 했고, 이 시점에 JSDoc의 대안이 될 수 있는 다른 도구들도 찾아보게 되었다. 자바스크립트 문서화 도구는 생각보다 꽤 많았다. 아래 이미지는 [Slant 사이트에서 자바스크립트 문서화 도구의 인기 순위를 비교](https://www.slant.co/topics/5104/~javascript-documentation-tools)한 것이다. (2018년 7월 기준 비교)
+
+![differ1.png](/files/2592036220815398251)
+
+부동의 1위는 JSDoc이였다. 이 랭킹 목록에서 JSDoc을 제외한 다른 도구들을 검토해보았지만, 다음 3가지 조건을 모두 만족하는 도구는 거의 없었다.
+
+1. [JSDoc 주석](https://jsdoc.app)을 파싱할 수 있어야 한다.
+2. 템플릿을 제공하며 확장 가능해야 한다.
+3. 6개월 이내 커밋 활동이 있어야 한다.
+
+[YUIDoc](https://github.com/yui/yuidoc), [ESDoc](https://github.com/esdoc/esdoc) 정도였지만 이 도구들마저도 JSDoc 등장과 함께 유명세를 잃어버린 것들이었다. 다행히 이 때 새로운 도구가 눈에 들어왔다. [npm 다운로드 수치를 비교한 지표](https://www.npmtrends.com/documentation-vs-esdoc-vs-jsdoc-vs-yuidocjs)를 살펴보던 중, [documentation.js](https://github.com/documentationjs/documentation)를 발견하게 되었다.
+
+![differ2.png](/files/2592078147033730394)
+
+
+### documentation.js의 등장
+
+documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. documentation.js에서 눈에 띄는 기능들은 다음과 같았다.
+
+* ES5, ES2017, JSX, Vue, Flow 타입을 지원한다.
+* JSDoc 파싱 데이터를 마크다운, JSON 타입으로 제공한다.
+* 노드 환경에서 사용할 수 있는 사용자 API를 제공한다.
+
+충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. 
+
+
+### 랩퍼를 만들어보자
