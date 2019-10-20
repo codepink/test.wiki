@@ -1,15 +1,3 @@
-## 꼭지
-
-* [x] 개요
-* [x] TOAST UI Doc의 시작
-    * [x] 이대로 사용해도 괜찮을까?
-    * [x] documentation.js의 등장
-    * [x] TOAST UI Doc의 탄생
-* [x] TOAST UI Doc에서 도움 받은 기술들
-    * [x] documentation.js
-    * [x] Gatsby
-
-
 # 당신의 API 문서는 안녕하신가요?
 
 ## 개요
