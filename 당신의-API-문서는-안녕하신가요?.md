@@ -69,7 +69,7 @@ documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. docum
 * JSDoc 파싱 데이터를 마크다운, JSON으로 제공한다.
 * 노드 환경에서 사용할 수 있는 사용자 API를 제공한다.
 
-기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어져 있는 기능들인데 디자인만 업데이트해서 쓸 것인가 아니면 공수가 들더라도 다시 잘 만들어볼 것인가. 선택의 기로에 섰다.
+기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어져 있는 기능들인데 디자인만 업데이트해서 쓸 것인가, 아니면 공수가 들더라도 다시 잘 만들어볼 것인가? 선택의 기로에 섰다.
 
 ### 랩퍼를 만들어보자
 
