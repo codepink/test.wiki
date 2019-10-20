@@ -74,8 +74,12 @@ Docusaurus가 Gatsby 문서에 대한 버저닝이라던지 CI 설정이 용이�
 TOAST UI Doc이 만들어진 결정적 계기는 바로 디자인 개선 때문이었다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc을 사용 전후를 비교한 것이다. 차이가 느껴지는가?
 
 * TOAST UI JSDoc Template 사용
+<img width="1437" alt="tui-grid-before" src="https://user-images.githubusercontent.com/4476469/67159233-07de9500-f37d-11e9-9d85-396e361609a6.png">
+
 
 * TOAST UI Doc 사용
+
+<img width="1438" alt="tui-grid-after" src="https://user-images.githubusercontent.com/4476469/67159232-0614d180-f37d-11e9-8442-6d8514967c06.png">
 
 API 문서는 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있도록 만들어져야 한다. 폰트 크기나 색상 변경만으로 가독성 문제를 해결하지 못하는 부분이 있다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI 구성도 잘 고려되어 있어야 한다. TOAST UI Doc에
 
