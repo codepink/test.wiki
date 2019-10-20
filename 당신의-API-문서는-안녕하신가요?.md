@@ -3,7 +3,7 @@
 * [x] 개요
 * [x] TOAST UI Doc 개발 배경
     * [x] 이대로 사용해도 괜찮을까?
-    * [ ] documentation.js의 등장
+    * [x] documentation.js의 등장
     * 랩퍼를 만들어보는건 어떨까?
         * 정적 사이트 제너레이터 도구 비교
         * 개발 방향 결정 -> 랩퍼를 만들기로 했다.
@@ -28,11 +28,11 @@
 
 ## 개요
 
-이 글을 읽고 있는 개발자라면 적어도 한 번쯤 API 문서를 작성해 본 경험이 있으리라 생각한다. "오전까지 100개 함수에 대한 API 문서를 만들어주세요."라는 업무가 주어졌다고 가정해보자. 이 때 어떤 그림이 그려지는가? 워드 또는 엑셀을 실행하고, 테이블을 추가하고, 소스 코드를 들여다보며 열심히 API 정보를 입력하고 있는 모습이 떠올랐는가? 문서화 도구를 사용해 보았고 문서화 도구가 주는 이점을 잘 알고 있는 이들이라면, 이런 상상은 절대 하고 싶지 않을 것이다.
+이 글을 읽고 있는 개발자라면 적어도 한 번쯤 API 문서를 작성해 본 경험이 있으리라 생각한다. "오전까지 100개 함수에 대한 API 문서를 만들어주세요."라는 업무가 주어졌다고 가정해보자. 이때 어떤 그림이 그려지는가? 워드 또는 엑셀을 실행하고, 테이블을 추가하고, 소스 코드를 들여다보며 열심히 API 정보를 입력하고 있는 모습이 떠올랐는가? 문서화 도구를 사용해 보았고 문서화 도구가 주는 이점을 잘 알고 있는 이들이라면, 이런 상상은 절대 하고 싶지 않을 것이다.
 
 대체 여기서 말하는 **문서화 도구**는 무엇일까? 문서화 도구(Documentation Generator)란, 소스 파일에 작성된 주석을 파싱하여 클래스, 메서드 등 API 정보를 HTML 문서로 생성해주는 도구를 지칭한다. 개발 중인 코드에 주석이 잘 작성되어 있다면, 문서화 도구가 제공하는 명령어 한 줄만으로 _불필요한 핸드메이드 작업_ 을 피할 수 있다. 자바의 [Javadoc](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html), 파이썬의 [Sphinx](http://www.sphinx-doc.org/en/master/) 등이 문서화 도구에 해당한다. 당연히 자바스크립트를 위한 문서화 도구도 존재한다. 잘 알려진 자바스크립트 문서화 도구로는 [JSDoc](https://github.com/jsdoc/jsdoc)이 있다.
 
-NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [tui-jsdoc-template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 tui-jsdoc-template과 닮은 듯 보이지만, 개발 및 관리 관점에서 더 나은 "자바스크립트 문서화 도구"를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리잡길 바라는 마음으로 이 글을 시작해보겠다.
+NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [tui-jsdoc-template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 tui-jsdoc-template과 닮은 듯 보이지만, 개발 및 관리 관점에서 더 나은 "자바스크립트 문서화 도구"를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
 
 ## TOAST UI Doc 개발 배경
 
@@ -68,11 +68,11 @@ tui-jsdoc-template은 디자인보다 관리 이슈부터 먼저 해결해야 �
 ### documentation.js의 등장
 
 documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. documentation.js에서 눈에 띄는 기능들은 다음과 같았다.
+
 * ES5, ES2017, JSX, Vue, Flow 타입을 지원한다.
 * JSDoc 파싱 데이터를 마크다운, JSON 타입으로 제공한다.
 * 노드 환경에서 사용할 수 있는 사용자 API를 제공한다.
 
-기능면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. 처음에는 documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에는 쉬워보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어진 기능들인데 디자인만 업데이트해서 쓸 것인가 아니면 공수를 들이더라도 다시 새롭게 잘 만들어볼 것인가. 선택의 기로에 섰다.
-
+기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. 처음에는 documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에는 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어진 기능들인데 디자인만 업데이트해서 쓸 것인가 아니면 공수를 들이더라도 다시 새롭게 잘 만들어볼 것인가. 선택의 갈림길에 섰다.
 
 ### 랩퍼를 만들어보자
