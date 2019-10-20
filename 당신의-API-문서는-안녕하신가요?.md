@@ -1,15 +1,13 @@
 ## 꼭지
 
 * [x] 개요
-* [x] TOAST UI Doc 개발 배경
+* [x] TOAST UI Doc이 출시되기까지
     * [x] 이대로 사용해도 괜찮을까?
     * [x] documentation.js의 등장
-    * [x] 랩퍼를 만들어보자
-* TOAST UI Doc 탄생 과정
-    * 구조 및 레이아웃(설계)
-    * TOAST UI Doc에서 도움을 받은 기술들
-        * documentation.js
-        * Gatsby
+    * [x] TOAST UI Doc의 탄생
+* [x] TOAST UI Doc에서 도움 받은 기술들
+    * [x] documentation.js
+    * [x] Gatsby
 * TOAST UI Doc을 사용하면 좋은 점
     * 가독성 높은 UI
         * JSDoc 타입에 따라 LNB를 구성하여 API를 쉽게 확인할 수 있다.
@@ -30,16 +28,16 @@
 
 대체 여기서 말하는 **문서화 도구**는 무엇일까? 문서화 도구(Documentation Generator)란, 소스 파일에 작성된 주석을 파싱하여 클래스, 메서드 등 API 정보를 HTML 문서로 생성해주는 도구를 지칭한다. 개발 중인 코드에 주석이 잘 작성되어 있다면, 문서화 도구가 제공하는 명령어 한 줄만으로 _불필요한 핸드메이드 작업_ 을 피할 수 있다. 자바의 [Javadoc](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html), 파이썬의 [Sphinx](http://www.sphinx-doc.org/en/master/) 등이 문서화 도구에 해당한다. 당연히 자바스크립트를 위한 문서화 도구도 존재한다. 잘 알려진 자바스크립트 문서화 도구로는 [JSDoc](https://github.com/jsdoc/jsdoc)이 있다.
 
-NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [tui-jsdoc-template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 tui-jsdoc-template과 닮은 듯 보이지만, 개발 및 관리 관점에서 더 나은 "자바스크립트 문서화 도구"를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
+NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [TOAST UI JSDoc Template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 TOAST UI JSDoc Template과 닮은 듯 보이지만, 개발 및 관리 관점에서 더 나은 "자바스크립트 문서화 도구"를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
 
 
-## TOAST UI Doc 개발 배경
+## TOAST UI Doc이 출시되기까지
 
-TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들은 API 문서를 생성할 때 tui-jsdoc-template을 사용했었다. 아래 이미지는 API 문서가 생성되는 과정을 그려본 것이다.
+TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들은 API 문서를 생성할 때 TOAST UI JSDoc Template을 사용했었다. 아래 이미지는 API 문서가 생성되는 과정을 그려본 것이다.
 
 ![tui-jsdoc-template-structure](https://user-images.githubusercontent.com/4476469/67154706-12c50580-f33c-11e9-8d47-80e40b39630d.png)
 
-tui-jsdoc-template은 문서화 도구가 아니라 'JSDoc 문서 템플릿'이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. JSDoc 설정 파일에서 tui-jsdoc-template을 템플릿으로 지정하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)을 사용하게 된다. tui-jsdoc-template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
+TOAST UI JSDoc Template은 문서화 도구가 아니라 'JSDoc 문서 템플릿'이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. [JSDoc 설정 파일에서 템플릿으로 `tui-jsdoc-template`을 지정](https://jsdoc.app/about-configuring-default-template.html)하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)을 사용하게 된다. TOAST UI JSDoc Template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
 
 tui-jsdoc-template은 기본 템플릿보다 다양한 기능을 제공한다는 점에서 좋은 반응을 얻었지만(JSDoc 깃헙 리드미에 링크되기도 했다!), _가독성이 떨어져서 API를 보기 힘들다_ 는 의견이 종종 제보되었다. 우리는 이 문제를 해결하기 위해 tui-jsdoc-template의 디자인을 개선하기로 했다.
 
@@ -71,11 +69,12 @@ documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. docum
 
 기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어져 있는 기능들인데 디자인만 업데이트해서 쓸 것인가, 아니면 공수가 들더라도 다시 잘 만들어볼 것인가? 선택의 기로에 섰다.
 
-### 랩퍼를 만들어보자
+### TOAST UI Doc의 탄생
 
 _개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 템플릿에 기능만 추가한다고 해서 기존에 tui-jsdoc-template이 가지고 있던 문제가 해결될 것 같지는 않았다. 컴포넌트 단위의 기능들도 더 쉽게 개발하고 싶었다. 위에서 소개한 documentation.js의 기능 중, JSDoc 파싱 데이터를 JSON으로 제공한다는 점에 주목했다. 파싱 데이터도 준비되어 있으니, 기본 템플릿에 덜 종속적인 방식으로 기능들을 추가하고 문서를 만들어낼 방법만 찾으면 되었다.
 
 이때 **정적 사이트 생성기(Static Site Generator)** 가 떠올랐다. 정적 사이트는 정적 웹 페이지(Static Web Page)로 구성된 사이트 즉, HTML, CSS, JavaScript로만 만들어진 사이트를 말한다. 이 정적 사이트를 생성하는 도구가 정적 사이트 생성기다. 정적 사이트 생성기를 사용하면 문서화 도구처럼 HTML로 결과물을 얻을 수 있고 템플릿도 직접 개발할 수 있다. [깃헙 페이지(GitHub Pages)](https://pages.github.com/)에 익숙한 사람들이라면, 정적 사이트 생성기로 [Jekyll](https://jekyllrb.com/)을 가장 많이 사용해보았을 것이다. 최근에는 스마트한 정적 사이트 생성기들이 제공되고 활발한 오픈 소스 활동을 하고 있다. 우리는 정적 사이트 생성기를 내장해 자바스크립트 API 문서를 생성할 수 있는 랩퍼(Wrapper)를 만들기로 했다.
+
 
 ![wrapper-structure](https://user-images.githubusercontent.com/4476469/67155860-c5ec2980-f351-11e9-88b8-9b60773c9bed.PNG)
 
