@@ -82,7 +82,7 @@ API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정�
 
 LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분류된다. TOAST UI Doc은 [7가지 메인 메뉴와 5가지 서브 메뉴](https://github.com/nhn/toast-ui.doc#api-page)로 구성되어 있다. 서브 메뉴의 카테고리를 세분화하여 LNB에서 인스턴스/스태틱 메서드, 상속 클래스 정보를 바로 확인할 수 있다.
 
-![lnb](https://user-images.githubusercontent.com/4476469/67161846-569a2800-f399-11e9-8193-c587d7457631.png)
+![lnb](https://user-images.githubusercontent.com/4476469/67161860-8812f380-f399-11e9-882e-35d7b1b00b2b.png)
 
 #### 파라미터 정보 노출 방식
 
