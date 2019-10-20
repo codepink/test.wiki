@@ -91,9 +91,9 @@ LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분�
 
 파라미터와 프로퍼티 정보를 테이블 형태로 보여준다. 옵셔널, 기본 값은 컬럼을 사용하는 대신 `[foo]`, `bar = 0`과 같이 타입 컬럼에서 구문으로 표시하여 노출 정보를 간소화했다. 또한 타입을 색상으로 구분하여 가독성을 높였다.
 
-#### 퍼머 링크 사용
+#### 깃헙 퍼머넌트 링크 제공
 
-퍼머 링크(Permalink)
+[깃헙 퍼머넌트 링크](https://help.github.com/en/articles/getting-permanent-links-to-files)는 각 API 정보 영역의 오른쪽 상단에 노출되며, JSDoc이 작성된 파일과 위치를 깃헙 리포지터리로 링크해준다. JSDoc이 작성된 API 구현 코드를 확인할 때 유용하다.
 
 ![permalink](https://user-images.githubusercontent.com/4476469/67160665-5a747d00-f38e-11e9-9dfc-dc3c6ca713cf.png)
 
