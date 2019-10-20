@@ -47,7 +47,7 @@ tui-jsdoc-template은 기본 템플릿보다 다양한 기능을 제공한다는
 
 ### 이대로 사용해도 괜찮을까?
 
-디자인 개선 작업을 진행하기 전, tui-jsdoc-template을 살펴보았다. tui-jsdoc-template에서 몇 가지 문제점들이 보였다. JSDoc 기본 템플릿을 확장한 형태다보니 JSDoc 모듈 의존 코드가 많고 복잡했다. 그래서 기능을 추가하거나 변경할 때 JSDoc 동작 원리와 구조를 이해하기 위한 학습 비용이 컸다. 또한 JSDoc에서 [TaffyDB](http://taffydb.com/working_with_data.html) 타입의 파싱 데이터 처리, 템플릿 파일(`*.tmpl`)을 사용하는 구조는 tui-jsdoc-template의 유지보수를 어렵게 만들었다.
+디자인 개선 작업을 진행하기 전, tui-jsdoc-template을 살펴보았다. tui-jsdoc-template에서 몇 가지 문제점들이 보였다. JSDoc 기본 템플릿을 확장한 형태다보니 JSDoc 모듈 의존 코드가 많고 복잡했다. 그래서 기능을 추가하거나 변경할 때 JSDoc 동작 원리와 구조를 이해하기 위한 학습 비용이 컸다. 또한 JSDoc에서 [Taffy](http://taffydb.com/working_with_data.html) 타입의 파싱 데이터 처리, 템플릿 파일(`*.tmpl`)을 사용하는 구조는 tui-jsdoc-template의 유지보수를 어렵게 만들었다.
 
 tui-jsdoc-template은 디자인보다 관리 이슈부터 먼저 해결해야 했고, 이 시점에 JSDoc의 대안이 될 수 있는 다른 도구들도 찾아보게 되었다. 자바스크립트 문서화 도구는 생각보다 꽤 많았다. 아래 이미지는 [Slant 사이트에서 자바스크립트 문서화 도구의 인기 순위를 비교](https://www.slant.co/topics/5104/~javascript-documentation-tools)한 것이다. (2018년 7월 기준 비교)
 
