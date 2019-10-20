@@ -4,9 +4,7 @@
 * [x] TOAST UI Doc 개발 배경
     * [x] 이대로 사용해도 괜찮을까?
     * [x] documentation.js의 등장
-    * 랩퍼를 만들어보는건 어떨까?
-        * 정적 사이트 제너레이터 도구 비교
-        * 개발 방향 결정 -> 랩퍼를 만들기로 했다.
+    * [x] 랩퍼를 만들어보자
 * TOAST UI Doc 탄생 과정
     * 구조 및 레이아웃(설계)
     * TOAST UI Doc에서 도움을 받은 기술들
@@ -34,6 +32,7 @@
 
 NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [tui-jsdoc-template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 tui-jsdoc-template과 닮은 듯 보이지만, 개발 및 관리 관점에서 더 나은 "자바스크립트 문서화 도구"를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
 
+
 ## TOAST UI Doc 개발 배경
 
 TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들은 API 문서를 생성할 때 tui-jsdoc-template을 사용했었다. 아래 이미지는 API 문서가 생성되는 과정을 그려본 것이다.
@@ -43,7 +42,6 @@ TOAST UI Doc이 출시되기 전까지, NHN 개발랩에서 개발한 제품들�
 tui-jsdoc-template은 문서화 도구가 아니라 'JSDoc 문서 템플릿'이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. JSDoc 설정 파일에서 tui-jsdoc-template을 템플릿으로 지정하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)을 사용하게 된다. tui-jsdoc-template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
 
 tui-jsdoc-template은 기본 템플릿보다 다양한 기능을 제공한다는 점에서 좋은 반응을 얻었지만(JSDoc 깃헙 리드미에 링크되기도 했다!), _가독성이 떨어져서 API를 보기 힘들다_ 는 의견이 종종 제보되었다. 우리는 이 문제를 해결하기 위해 tui-jsdoc-template의 디자인을 개선하기로 했다.
-
 
 ### 이대로 사용해도 괜찮을까?
 
@@ -63,16 +61,16 @@ tui-jsdoc-template은 디자인보다 관리 이슈부터 먼저 해결해야 �
 
 ![differ2](https://user-images.githubusercontent.com/4476469/67154717-2bcdb680-f33c-11e9-80f3-660b0e786cb8.png)
 
-
-
 ### documentation.js의 등장
 
 documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. documentation.js에서 눈에 띄는 기능들은 다음과 같았다.
 
 * ES5, ES2017, JSX, Vue, Flow 타입을 지원한다.
-* JSDoc 파싱 데이터를 마크다운, JSON 타입으로 제공한다.
+* JSDoc 파싱 데이터를 마크다운, JSON으로 제공한다.
 * 노드 환경에서 사용할 수 있는 사용자 API를 제공한다.
 
-기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. 처음에는 documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에는 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어진 기능들인데 디자인만 업데이트해서 쓸 것인가 아니면 공수를 들이더라도 다시 새롭게 잘 만들어볼 것인가. 선택의 갈림길에 섰다.
+기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. 처음에는 documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 tui-jsdoc-template UI와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에는 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 tui-jsdoc-template을 처음 만들 때와 동일한 작업을 두 번 하는 셈이었다. 어차피 이미 다 만들어져 있는 기능들인데 디자인만 업데이트해서 쓸 것인가 아니면 공수를 들이더라도 다시 새롭게 잘 만들어볼 것인가. 선택의 기로에 섰다.
 
 ### 랩퍼를 만들어보자
+
+_개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 템플릿에 기능만 추가한다고 해서 기존에 tui-jsdoc-template이 가지고 있던 문제가 해결될 것 같지는 않았다. 컴포넌트 단위의 기능들도 더 쉽게 개발하고 싶었다. 위에서 소개한 documentation.js의 기능 중, JSDoc 파싱 데이터를 JSON으로 제공한다는 점에 주목했다. 파싱 데이터도 준비되어 있겠다, 기본 템플릿에 덜 종속적인 방식으로 기능들을 추가하고 문서를 만들어낼 수 있는 방법을 찾아내는 일만 남았다.
