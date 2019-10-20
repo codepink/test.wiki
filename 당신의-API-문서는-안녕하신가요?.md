@@ -62,11 +62,6 @@ Docusaurus가 Gatsby 문서 버전 관리 및 CI 설정이 용이해서 문서�
 ![@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67158211-415cd380-f370-11e9-8ddf-c1f468979cc3.png)
 
 
-## TOAST UI Doc 사용 방법
-
-
-
-
 ## TOAST UI Doc을 사용해야 하는 이유
 
 ### 개선된 디자인으로 높은 가독성 제공
@@ -102,6 +97,11 @@ LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분�
 #### SPA
 
 #### 간단한 빌드
+
+
+
+## TOAST UI Doc 사용 방법
+
 
 
 ## 맺음말
