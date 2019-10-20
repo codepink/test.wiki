@@ -18,7 +18,7 @@
 
 대체 여기서 말하는 **문서화 도구**는 무엇일까? 문서화 도구(Documentation Generator)란, 소스 파일에 작성된 주석을 파싱하여 클래스, 메서드 등 API 정보를 HTML 문서로 생성해주는 도구를 지칭한다. 개발 중인 코드에 주석이 잘 작성되어 있다면, 문서화 도구가 제공하는 명령어 한 줄만으로 _불필요한 핸드메이드 작업_ 을 피할 수 있다. 자바의 [Javadoc](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html), 파이썬의 [Sphinx](http://www.sphinx-doc.org/en/master/) 등이 문서화 도구에 해당한다. 당연히 자바스크립트를 위한 문서화 도구도 존재한다. 잘 알려진 자바스크립트 문서화 도구로는 [JSDoc](https://github.com/jsdoc/jsdoc)이 있다.
 
-NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [TOAST UI JSDoc Template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 TOAST UI JSDoc Template과 닮은 듯 보이지만, 개발 및 관리 관점에서 _더 나은 자바스크립트 문서화 도구_ 를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
+NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [TOAST UI JSDoc Template](https://github.com/nhn/tui.jsdoc-template)을 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 TOAST UI JSDoc Template과 닮은 듯 보이지만, _개발 및 관리 관점에서 더 나은_ 자바스크립트 문서화 도구를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
 
 
 ## TOAST UI Doc이 출시되기까지
