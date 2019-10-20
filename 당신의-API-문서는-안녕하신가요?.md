@@ -55,8 +55,12 @@ _개발자의 사명_ 에 따라 후자로 의견이 기울었지만, 단순히 
 
 마지막으로 정적 사이트 생성기로 어떤 것을 사용할지 결정할 일이 남았다. [GatsbyJS](https://www.gatsbyjs.org/)와 [Docusaurus](https://docusaurus.io)가 후보에 올랐다. 둘 다 컨트리뷰션이 굉장히 활발한 오픈 소스로, 템플릿을 만들 때 React를 사용하여 컴포넌트 개발이 가능하다. 또한 CLI 및 옵션 설정으로 페이지 생성과 배포가 쉬운 점이 공통된 장점으로 꼽힌다.
 
-Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용이해서 문서화 도구로 더 적합해보였지만 UI 확장이 제한적이었다. 무엇보다 문서 내에서 사용되는 데이터는 마크다운만 가능하기 때문에 우리가 원하는 디자인으로 문서를 만들기 어려웠다. 이러한 이유에서 최종적으로 GatsbyJS를 선택하게 되었다(GatsbyJS에 대한 설명은 뒤에서 자세히 하겠다).
+Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용이해서 문서화 도구로 더 적합해 보였지만 UI 확장이 제한적이었다. 무엇보다 문서 내에서 사용되는 데이터는 마크다운만 가능하기 때문에 우리가 원하는 디자인으로 문서를 만들기 어려웠다. 이러한 이유에서 최종적으로 GatsbyJS를 선택하게 되었다(GatsbyJS에 대한 설명은 뒤에서 자세히 하겠다).
 
 이로써 우리는 TOAST UI JSDoc Template을 대신할 새 문서화 도구를 만들게 되었고, TOAST UI Doc(패키지명: `@toast-ui/doc`)이라는 이름으로 프로젝트를 시작하게 되었다.
 
 ![@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67158211-415cd380-f370-11e9-8ddf-c1f468979cc3.png)
+
+
+## 맺음말
+
