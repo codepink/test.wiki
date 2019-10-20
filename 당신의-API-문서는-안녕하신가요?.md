@@ -85,7 +85,13 @@ API 문서는 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 �
 
 #### LNB 메뉴 카테고리 세분화
 
-LNB는 구현체 종류와 각 구현체의 멤버 종류에 따라 메뉴가 구성된다. TOAST UI Doc은 7가지(MODULES, EXTERNALS, CLASSES, NAMESPACES, MIXINS, TYPEDEF) 메인 메뉴와 5가지(EXTENDS, MIXES, STATIC PROPERTIES, STATIC METHODS, INSTANCE METHODS, EVENTS) 서브 메뉴로 구성되어 있다. 서브 메뉴의 카테고리를 세분화하여 인스턴스/스태틱 메서드 구분, 상속 클래스 정보 노출과 같은 문제들을 개선하였다.
+LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분류된다. TOAST UI Doc은 [7가지 메인 메뉴와 5가지 서브 메뉴](https://github.com/nhn/toast-ui.doc#api-page)로 구성되어 있다. 서브 메뉴의 카테고리를 세분화하여 LNB에서 인스턴스/스태틱 메서드, 상속 클래스 정보를 바로 확인할 수 있다.
+
+#### 파라미터 정보 노출 방법
+
+
+
+
 
 #### 퍼머 링크 사용
 
