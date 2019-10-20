@@ -129,7 +129,7 @@ project/
 
 ### JSDoc 작성
 
-TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서 JSDoc을 파싱하여 JSON 데이터로 가공된다. API 정보에 맞게 [JSDoc](https://jsdoc.app/index.html)을 작성한다. 아래 예제에서는 `getValue` 함수의 파라미터 및 리턴 값 정보가 생성될 것이다.
+TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서 JSDoc을 파싱하여 JSON 데이터로 가공된다. API 정보에 맞게 [JSDoc](https://jsdoc.app/index.html)을 작성한다. 아래 예제에서는 `getValue` 함수의 파라미터 및 리턴값 정보가 생성될 것이다.
 
 ```js
 /**
@@ -160,6 +160,6 @@ TOAST UI Doc은 문서를 편리하게 생성할 수 있도록 CLI를 제공한�
 
 ## 맺음말
 
-TOAST UI Doc은 일년이라는 시간에 걸쳐 장기간으로 진행된 프로젝트였다. Gatsby v1.0으로 시작해 개발을 진행하다 메이저 버전으로 업데이트 하면서 난항을 겪기도 했었고, 개발 완료 시점에는 TOAST UI의 전 제품에 적용하면서 누락된 부분들은 없는지 체크하는 과정이 출시일을 더디게 만들었다. 늘 그렇듯이 어려움은 있고 고비도 찾아온다. 그럼에도 불구하고 TOAST UI Doc을 개발하며 거쳐온 모든 과정들은 _문서화 도구의 A부터 Z를 알게 만들어 준 아주 값진 경험_ 이 되었다. TOAST UI Doc으로 TOAST UI 문서를 안녕하게 만들었으니, 이제 당신이 만든 자바스크립트 라이브러리의 API 문서도 안녕하게 만들어보길 바란다. 💪
+TOAST UI Doc은 1년이라는 시간에 걸쳐 장기간으로 진행된 프로젝트였다. Gatsby v1.0으로 시작해 개발을 진행하다 메이저 버전으로 업데이트 하면서 난항을 겪기도 했었고, 개발 완료 시점에는 TOAST UI의 전 제품에 적용하면서 누락된 부분들은 없는지 체크하는 과정이 출시일을 더디게 만들었다. 늘 그렇듯이 어려움은 있고 고비도 찾아온다. 그럼에도 불구하고 TOAST UI Doc을 개발하며 거쳐온 모든 과정은 _문서화 도구의 A부터 Z를 알게 만들어 준 아주 값진 경험_ 이 되었다. TOAST UI Doc으로 TOAST UI 문서를 안녕하게 만들었으니, 이제 당신이 만든 자바스크립트 라이브러리의 API 문서도 안녕하게 만들어보길 바란다. 💪
 
 다운로드는 [여기](https://www.npmjs.com/package/@toast-ui/doc)에서 할 수 있다.
