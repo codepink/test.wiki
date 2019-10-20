@@ -117,7 +117,7 @@ TOAST UI Doc이 만들어진 배경, 장점 등을 알아보았으니 이제는 
 $ npm install -g @toast-ui/doc
 ```
 
-다음은 문서를 생성할 프로젝트 폴더로 이동해, 루트 위치에 환경 설정 파일(`tuidoc.config.json`)을 생성한다. 이 환경 설정 파일에 문서를 생성할 때 필요한 정보를 설정한다. 각 옵션에 대한 설명과 값 정보는 [링크](https://github.com/nhn/toast-ui.doc#setting-options-in-config-files)를 참조한다.
+다음은 문서를 생성할 프로젝트 폴더로 이동해, 루트에 환경 설정 파일(`tuidoc.config.json`)을 생성한다. 이 환경 설정 파일에 문서를 생성할 때 필요한 정보를 설정한다. 각 옵션에 대한 설명과 값 정보는 [링크](https://github.com/nhn/toast-ui.doc#setting-options-in-config-files)를 참조한다.
 
 ```
 project/
@@ -143,7 +143,7 @@ function getValue(foo) {
 
 ### 문서 생성
 
-TOAST UI Doc은 문서를 편리하게 생성할 수 있도록 CLI를 제공한다. `tuidoc` 명령어를 실행하면 문서를 생성하고, `--serve` 옵션을 사용하면 생성된 문서를 로컬 서버에서 확인할 수 있다. `package.json`에 다음과 같이 스크립트를 추가한다.
+TOAST UI Doc은 문서를 편리하게 생성할 수 있도록 CLI를 제공한다. `tuidoc` 명령어를 실행하면 문서를 생성하고, `--serve` 옵션을 사용하면 생성된 문서를 로컬 서버에서 확인할 수 있다. `package.json`에 다음과 같이 스크립트를 추가한다. 정상적으로 문서 생성이 완료되었다면, 루트 아래에 `_latest`, `_[SemVer]` 2가지 이름으로 폴더가 생성된 것을 확인할 수 있다. 이 생성된 폴더를 깃헙 페이지 또는 서버에 업로드하면 모든 과정이 끝난다.
 
 ```
 {
@@ -154,7 +154,7 @@ TOAST UI Doc은 문서를 편리하게 생성할 수 있도록 CLI를 제공한�
 }
 ```
 
-어떤가? 정말 간단하지 않은가?
+어떤가? 정말 간단하지 않은가? 당신의 첫 번째 TOAST UI Doc 문서가 만들어졌다!
 
 
 ## 맺음말
