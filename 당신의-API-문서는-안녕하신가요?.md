@@ -126,7 +126,6 @@ project/
 TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서 JSDoc을 파싱하여 JSON 데이터로 가공된다. API 정보에 맞게 [JSDoc](https://jsdoc.app/index.html)을 작성한다. 
 
 ```js
-// index.js
 /**
  * Returns value of foo.
  * @param {string} foo
