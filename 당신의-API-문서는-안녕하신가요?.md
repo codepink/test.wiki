@@ -71,7 +71,7 @@ Docusaurus가 Gatsby 문서 버전 관리 및 CI 설정이 용이해서 문서�
 
 ### 개선된 디자인으로 높은 가독성 제공
 
-TOAST UI Doc이 만들어진 계기는 가독성 문제로 인한 디자인 개선에서 시작되었다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc 사용 전후를 비교한 것이다. 차이가 느껴지는가? TOAST UI Doc을 사용했을 때 API 정보가 잘 정리되어 있고 가독성이 높다.
+TOAST UI Doc이 만들어진 계기는 가독성 문제로 인한 디자인 개선에서 시작되었다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc 사용 전후를 비교한 것이다. 차이가 느껴지는가? TOAST UI JSDoc Template을 사용했을 때보다 API 정보가 잘 정리된 상태로 보인다.
 
 * TOAST UI JSDoc Template 사용
 
