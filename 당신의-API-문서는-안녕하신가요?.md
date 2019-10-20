@@ -59,4 +59,4 @@ Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용�
 
 이로써 우리는 TOAST UI JSDoc Template을 대신할 새 문서화 도구를 만들게 되었고, TOAST UI Doc(패키지명: `@toast-ui/doc`)이라는 이름으로 프로젝트를 시작하게 되었다.
 
-![@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67156283-65f88180-f357-11e9-9e04-36f08acb9a31.png)
+![@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67158211-415cd380-f370-11e9-8ddf-c1f468979cc3.png)
