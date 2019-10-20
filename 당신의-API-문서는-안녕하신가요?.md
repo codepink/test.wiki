@@ -74,6 +74,11 @@ Docusaurus가 GatsbyJS 문서에 대한 버저닝이라던지 CI 설정이 용�
 
 ## TOAST UI Doc을 사용해야 하는 이유
 
+### 높은 가독성
+
+TOAST UI Doc을 만들게 된 결정적 이유는 바로 디자인 개선 때문이었다.
+
+아래 이미지는 TOAST UI Docㅇ ㅇㅜㄹ
 
 ## 맺음말
 
