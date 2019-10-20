@@ -69,34 +69,33 @@ Docusaurus가 Gatsby 문서 버전 관리 및 CI 설정이 용이해서 문서�
 
 ## TOAST UI Doc을 사용해야 하는 이유
 
-### 높은 가독성
+### 개선된 디자인으로 높은 가독성 제공
 
-TOAST UI Doc이 만들어진 결정적 계기는 바로 디자인 개선 때문이었다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc을 사용 전후를 비교한 것이다. 차이가 느껴지는가?
+TOAST UI Doc이 만들어진 계기는 가독성 문제로 인한 디자인 개선에서 시작되었다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc 사용 전후를 비교한 것이다. 차이가 느껴지는가? TOAST UI Doc을 사용했을 때 API 정보가 잘 정리되어 있고 가독성이 높다.
 
 * TOAST UI JSDoc Template 사용
-<img width="1437" alt="tui-grid-before" src="https://user-images.githubusercontent.com/4476469/67159233-07de9500-f37d-11e9-9d85-396e361609a6.png">
+
+![tui-grid-before](https://user-images.githubusercontent.com/4476469/67159233-07de9500-f37d-11e9-9d85-396e361609a6.png)
 
 * TOAST UI Doc 사용
 
-<img width="1438" alt="tui-grid-after" src="https://user-images.githubusercontent.com/4476469/67159232-0614d180-f37d-11e9-8442-6d8514967c06.png">
+![tui-grid-after](https://user-images.githubusercontent.com/4476469/67159232-0614d180-f37d-11e9-8442-6d8514967c06.png)
 
-API 문서는 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있도록 만들어져야 한다. 폰트 크기나 색상 변경만으로 가독성 문제를 해결하지 못하는 부분이 있다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI 구성도 잘 고려되어 있어야 한다. TOAST UI Doc에서는 이런 문제들이 해결되어 높은 가독성을 제공한다.
+API 문서는 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있도록 만들어져야 한다. 단순히 폰트 크기나 색상 변경만으로 가독성 문제를 해결하지는 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 고려되어 있어야 한다. TOAST UI Doc에서는 기존에 잘 눈에 띄지 않는 요소들을 효과적으로 보여줄 수 있도록 다음과 같이 변경되었다.
 
-#### LNB
+#### LNB 메뉴 카테고리 세분화
 
-#### 상세 페이지
+LNB는 구현체 종류와 각 구현체의 멤버 종류에 따라 메뉴가 구성된다. TOAST UI Doc은 7가지(MODULES, EXTERNALS, CLASSES, NAMESPACES, MIXINS, TYPEDEF) 메인 메뉴와 5가지(EXTENDS, MIXES, STATIC PROPERTIES, STATIC METHODS, INSTANCE METHODS, EVENTS) 서브 메뉴로 구성되어 있다. 서브 메뉴의 카테고리를 세분화하여 인스턴스/스태틱 메서드 구분, 상속 클래스 정보 노출과 같은 문제들을 개선하였다.
 
+#### 퍼머 링크 사용
+
+퍼머 링크(Permalink)
 
 ### Gatsby 사용
 
 #### SPA
 
 #### 간단한 빌드
-
-
-### 퍼머 링크
-
-퍼머 링크(Permalink)
 
 
 ## 맺음말
