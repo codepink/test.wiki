@@ -88,7 +88,7 @@ SPA로 개발된 사이트는 빌드되는 동안 접근할 수 있는 경로에
 
 ### TOAST UI Doc의 시작
 
-JSDoc Template을 대체하기 위한 그림으로 documentation.js와 Gatsby의 조합이 그려졌다. 그리고 이로써 TOAST UI Doc(패키지명: `@toast-ui/doc`)이라는 이름으로 새 문서화 도구를 만들게 되었다.
+JSDoc Template을 대체하기 위한 그림으로 documentation.js와 Gatsby의 조합이 그려졌다. 그리고 이로써 **TOAST UI Doc(패키지명: `@toast-ui/doc`)** 이라는 이름으로 새 문서화 도구를 만들게 되었다.
 
 ![05-@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67179402-24c4a800-f411-11e9-9756-9c732aeb2090.png)
 
