@@ -54,7 +54,7 @@ documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. docum
 
 ![04-wrapper-structure](https://user-images.githubusercontent.com/4476469/67179400-24c4a800-f411-11e9-9daf-cb089805e3e9.png)
 
-## Gatsby와 함께
+### Gatsby와 함께
 
 정적 사이트 생성기로 어떤 것을 사용할지 결정하는 일이 남았고, [Gatsby](https://www.gatsbyjs.org/)와 [Docusaurus](https://docusaurus.io)가 후보에 올랐다. 둘 다 컨트리뷰션이 굉장히 활발한 오픈 소스로, 템플릿을 만들 때 React를 사용하여 컴포넌트 개발이 가능하다. 또한 CLI 및 옵션 설정으로 페이지 생성과 배포가 쉬운 점이 공통된 장점으로 꼽힌다.
 
@@ -128,34 +128,6 @@ LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분�
 
 이 외에도 메뉴 하이라이팅, 아이콘으로 메서드 타입 강조 등 가독성을 위해 세부적인 요소에도 신경을 썼다. TOAST UI Doc을 사용하면 이전의 문서보다 빠르고 쉽게 API 정보를 파악할 수 있다.
 
-### Gatsby
-
-이번에는 개발자의 입장에서  TOAST UI Doc을 사용해야 하는 이유를 설명하려고 한다. 
-
-앞서 설명했듯이, TOAST UI Doc은 정적 사이트 생성기로 Gatsby를 랩핑해서 사용하고 있다. Gatsby는 정적 사이트 생성기 이상의 힘을 가지고 있다. 아래 이미지는 Gatsby의 워크플로우를 보여주는데, 정적 사이트를 생성하는 과정은 다른 정적 사이트 생성기와 큰 차이가 없지만 사용된 기술 스택만큼은 그 어느 도구보다도 강력하다.
-
-![11-gatsby](https://user-images.githubusercontent.com/4476469/67179409-25f5d500-f411-11e9-9127-d87ad08a150a.png)
-(출처 : https://www.gatsbyjs.org/)
-
-TOAST UI Doc에서 Gatsby를 사용해서 얻을 수 있었던 이점들은 다음과 같다.
-
-#### SPA 개발
-
-Gatsby를 사용하면 SPA(Single Page Application) 개발이 가능하다. Gatsby는 [React](https://reactjs.org/)와 [GraphQL](https://graphql.org/)을 사용하여 사이트를 SPA로 만든다. GraphQL는 데이터 소스로부터 데이터를 가져오는 역할을 하는데, Gatsby에서는 [스태틱 쿼리](https://www.gatsbyjs.org/docs/static-query/)를 제공해 페이지 코드에서 GraphQL을 쉽게 사용할 수 있다. 또한 React를 내장하고 있어 컴포넌트 개발이 가능하다. 일반적인 React 앱을 만들 때와 동일한 환경으로 개발할 수 있다.
-
-#### 편리한 빌드 과정
-
-[Gatsby는 CLI](https://www.gatsbyjs.org/docs/gatsby-cli/)를 제공하여 개발 및 빌드를 쉽게 할 수 있도록 도와준다. Gatsby는 Webpack을 사용해 정적 사이트를 생성하며, Webpack 설정 옵션이 내장되어 있어 사용하는 입장에서는 Gatsby 명령어만 실행하면 된다. 만약 세부 설정이 필요하다면 Gatsby에서 제공하는 설정 파일로 확장해서 사용할 수 있다. 데브 서버도 제공하여 로컬에서 실시간으로 사이트를 확인하며 개발할 수도 있다.
-
-#### 다양한 플러그인 지원
-
-TOAST UI Doc에서 필요한 기능을 구현하려고 할 때 [Gatsby 플러그인](https://www.gatsbyjs.org/plugins/)을 사용하여 편리하게 개발할 수 있었다. 예를 들어, 코드 하이라이팅에 필요한 설정을 직접 하는 것이 아니라 [`gatsby-remark-prismjs`](https://www.gatsbyjs.org/packages/gatsby-remark-prismjs/) 플러그인을 설치하고 코드에서 바로 사용하기만 하면 된다. Gatsby는 다양한 플러그인을 제공해 개발에 들어가는 공수를 줄여준다.
-
-#### 정적 사이트로 배포
-
-TOAST UI Doc에서 Gatsby를 사용할 수 있었던 가장 큰 이유이다. SPA로 개발된 사이트는 빌드되는 동안 접근할 수 있는 경로에 대해 서버 렌더링 된 페이지를 만들어낸다. 이런 과정으로 정적 사이트가 만들어지고, SPA를 지원하지 않는 깃헙 페이지에도 사용이 가능하다.
- 
-만약 누군가 컨트리뷰트 일환으로 TOAST UI Doc에 기능을 추가하려고 한다면, Gatsby의 도움을 받아 쉽고 재미있게 개발할 수 있을 것이다.
 
 
 ## TOAST UI Doc 사용 방법
