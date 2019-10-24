@@ -69,7 +69,7 @@ Gatsby를 사용해서 얻을 수 있는 이점들을 정리해보면 다음과 
 
 #### SPA 개발
 
-Gatsby를 사용하면 SPA(Single Page Application) 개발이 가능하다. Gatsby는 [React](https://reactjs.org/)와 [GraphQL](https://graphql.org/)을 사용하여 사이트를 SPA로 만든다. GraphQL는 데이터 소스로부터 데이터를 가져오는 역할을 하는데, Gatsby에서는 [스태틱 쿼리](https://www.gatsbyjs.org/docs/static-query/)를 제공해 페이지 코드에서 GraphQL을 쉽게 사용할 수 있다. 또한 React를 내장하고 있어 컴포넌트 개발이 가능하다. 일반적인 React 앱을 만들 때와 동일한 환경으로 개발할 수 있다.
+Gatsby를 사용하면 [GraphQL](https://graphql.org/)과 [React](https://reactjs.org/)로 SPA(Single Page Application) 개발이 가능하다. GraphQL은 데이터 소스로부터 데이터를 가져오는 역할을 하며, Gatsby에서 [GraphQL 쉽게 사용할 수 있는 방법을 제공]((https://www.gatsbyjs.org/docs/static-query/))한다. 또한 React를 내장하고 있어 컴포넌트 개발이 가능하다. 일반적인 React 앱을 만들 때와 동일한 환경으로 개발할 수 있다.
 
 #### 다양한 플러그인 지원
 
@@ -84,6 +84,8 @@ Gatsby를 사용하면 SPA(Single Page Application) 개발이 가능하다. Gats
 SPA로 개발된 사이트는 빌드되는 동안 접근할 수 있는 경로에 대해 서버 렌더링 된 페이지를 만들어낸다. 이런 과정으로 정적 사이트가 만들어지고, SPA를 지원하지 않는 깃헙 페이지에도 사용이 가능하다.
 
 이러한 이유에서 최종적으로 TOAST UI Doc에서 사용할 정적 사이트 생성기로 Gatsby를 선택하였다.
+
+### TOAST UI Doc의 시작
 
 이로써 우리는 JSDoc Template를 대신할 새 문서화 도구를 만들게 되었고, TOAST UI Doc(패키지명: `@toast-ui/doc`)이라는 이름으로 프로젝트를 시작하게 되었다.
 
