@@ -4,7 +4,7 @@
 
 대체 여기서 말하는 **문서화 도구**는 무엇일까? 문서화 도구(Documentation Generator)란, 소스 파일에 작성된 주석을 파싱하여 클래스, 메서드 등 API 정보를 HTML 문서로 생성해주는 도구를 지칭한다. 개발 중인 코드에 주석이 잘 작성되어 있다면, 문서화 도구가 제공하는 명령어 한 줄만으로 *불필요한 핸드메이드 작업* 을 피할 수 있다. 자바의 [Javadoc](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html), 파이썬의 [Sphinx](http://www.sphinx-doc.org/en/master/) 등이 문서화 도구에 해당한다. 당연히 자바스크립트를 위한 문서화 도구도 존재한다. 잘 알려진 자바스크립트 문서화 도구로는 [JSDoc](https://github.com/jsdoc/jsdoc)이 있다.
 
-NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [TOAST UI JSDoc Template](https://github.com/nhn/tui.jsdoc-template)를 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://www.npmjs.com/package/@toast-ui/doc)을 출시하게 되었다. TOAST UI Doc은 기존의 TOAST UI JSDoc Template와 닮은 듯 보이지만, *개발 및 관리 관점에서 더 나은* 자바스크립트 문서화 도구를 만들기 위한 목적으로 시작된 프로젝트다. 이번 아티클에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
+NHN FE개발랩에서는 이러한 문서화 도구를 적극적으로 사용해 왔다. JSDoc 기본 템플릿을 커스터마이징 한 [TOAST UI JSDoc Template](https://github.com/nhn/tui.jsdoc-template)를 개발하기도 했으며, 이 모듈을 사용해 TOAST UI 제품의 API 문서를 만들었다. 그리고 최근에는 새 문서화 도구인 [TOAST UI Doc](https://github.com/nhn/toast-ui.doc)을 출시하게 되었다. TOAST UI Doc은 기존의 TOAST UI JSDoc Template와 닮은 듯 보이지만, *개발 및 관리 관점에서 더 나은* 자바스크립트 문서화 도구를 만들기 위한 목적으로 시작된 프로젝트다. 이 글에서는 개발부터 출시되기까지의 과정, 사용된 기술, 사용 이점 등 TOAST UI Doc에 대한 전반적인 이야기를 다뤄보려고 한다. TOAST UI Doc이 자바스크립트 문서화 도구의 하나로 잘 자리 잡길 바라는 마음으로 이 글을 시작해보겠다.
 
 ## TOAST UI Doc이 만들어지기까지
 
@@ -44,9 +44,9 @@ documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. docum
 
 기능 면에서 충분히 사용해 볼 가치가 있었다. 마지막 검토 사항으로, 템플릿을 어떤 방식으로 확장할지 테스트해 보았다. documentation.js의 [기본 템플릿](http://documentation.js.org/html-example)은 UI가 JSDoc Template와 유사한 형태로 구성되어 있어, 변경된 디자인을 적용하기에 쉬워 보였다. 하지만 검색, Examples 페이지 같은 추가 기능들은 documentation.js 템플릿 환경에 맞춰 다시 개발을 해야 했다. 결국 JSDoc Template를 처음 만들 때와 같은 작업을 두 번 하는 셈이었다. 이미 다 만들어져 있는 기능들인데 디자인만 업데이트해서 쓸 것인가, 아니면 공수가 들더라도 다시 잘 만들어볼 것인가? 선택의 갈림길에 섰다.
 
-### TOAST UI Doc의 탄생
+### 랩퍼를 만들어보는건 어떨까?
 
-*개발자의 소명* 에 따라 후자로 의견이 기울었지만, 단순히 템플릿에 기능만 추가한다고 해서 기존에 JSDoc Template이 가지고 있던 문제가 해결될 것 같지는 않았다. 컴포넌트 단위의 기능들도 더 쉽게 개발하고 싶었다. 위에서 소개한 documentation.js의 기능 중, JSDoc 파싱 데이터를 JSON으로 제공한다는 점에 주목했다. 파싱 데이터도 준비되어 있으니, 기본 템플릿에 덜 종속적인 방식으로 기능들을 추가하고 문서를 만들어낼 방법만 찾으면 되었다.
+*개발자의 소명* 에 따라 후자로 의견이 기울었지만, 단순히 템플릿에 기능만 추가한다고 해서 기존에 JSDoc Template이 가지고 있던 문제가 해결될 것 같지는 않았다. 컴포넌트 단위의 기능들도 더 쉽게 개발하고 싶었다. 위에서 소개한 documentation.js의 기능 중, JSDoc 파싱 데이터를 JSON으로 제공한다는 점에 주목했다. 파싱 데이터도 준비되어 있으니 직접 문서화 도구를 만들어 볼 수 있는 기회가 생긴 것이다.
 
 이때 **정적 사이트 생성기(Static Site Generator)** 가 떠올랐다. 정적 사이트는 정적 웹 페이지(Static Web Page)로 구성된 사이트 즉, HTML, CSS, JavaScript로만 만들어진 사이트를 말한다. 이 정적 사이트를 생성하는 도구가 정적 사이트 생성기다. 정적 사이트 생성기를 사용하면 문서화 도구처럼 HTML로 결과물을 얻을 수 있고 템플릿도 직접 개발할 수 있다. [깃헙 페이지(GitHub Pages)](https://pages.github.com/)에 익숙한 사람들이라면, 정적 사이트 생성기로 [Jekyll](https://jekyllrb.com/)을 가장 많이 사용해보았을 것이다. 최근에는 다양한 정적 사이트 생성기가 오픈 소스로 제공되고 있다. 우리는 정적 사이트 생성기를 내장해 자바스크립트 API 문서를 생성할 수 있는 랩퍼(Wrapper)를 만들기로 했다. 랩퍼의 구조를 정리해보면 다음과 같다.
 
@@ -181,4 +181,4 @@ TOAST UI Doc은 문서를 편리하게 생성할 수 있도록 CLI를 제공한�
 
 TOAST UI Doc은 1년이라는 시간에 걸쳐 장기간으로 진행된 프로젝트였다. Gatsby v1.0으로 시작해 개발을 진행하다 메이저 버전으로업데이트 하면서 난항을 겪기도 했었고, 개발 완료 시점에는 TOAST UI의 전 제품에 적용하면서 누락된 부분들은 없는지 체크하는 과정이 출시일을 더디게 만들었다. 늘 그렇듯이 어려움은 있고 고비도 찾아온다. 그럼에도 불구하고 TOAST UI Doc을 개발하며 거쳐온 모든 과정은 *문서화 도구의 A부터 Z를 알게 만들어 준 아주 값진 경험* 이 되었다. TOAST UI Doc으로 TOAST UI 문서를 안녕하게 만들었으니, 이제 당신이 만든 자바스크립트 라이브러리의 API 문서도 안녕하게 만들어보길 바란다. 💪
 
-다운로드는 [여기](https://www.npmjs.com/package/@toast-ui/doc)에서 할 수 있다.
+다운로드는 [여기](https://github.com/nhn/toast-ui.doc)에서 할 수 있다.
