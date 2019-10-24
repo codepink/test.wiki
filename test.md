@@ -92,8 +92,6 @@ JSDoc Template을 대체하기 위한 그림으로 documentation.js와 Gatsby의
 
 ![05-@toast-ui:doc-structure](https://user-images.githubusercontent.com/4476469/67179402-24c4a800-f411-11e9-9756-9c732aeb2090.png)
 
-_TOAST UI Doc 전체 구조_
-
 
 ## TOAST UI Doc을 사용해야 하는 이유
 
