@@ -63,13 +63,14 @@ Docusaurus가 Gatsby 보다 문서 버전 관리 및 CI 설정이 용이해서 �
 이에 반해 Gatsby는 우리가 구현하려는 기능들을 모두 가능하게 만들었다. 아래 이미지는 Gatsby의 워크플로우를 보여주는데, 정적 사이트 생성 과정은 다른 정적 사이트 생성기와 큰 차이가 없어 보이지만 사용된 기술 스택만큼은 그 어느 도구보다도 강력했다.
 
 ![11-gatsby](https://user-images.githubusercontent.com/4476469/67179409-25f5d500-f411-11e9-9127-d87ad08a150a.png)
+
 (출처 : https://www.gatsbyjs.org/)
 
 Gatsby를 사용해서 얻을 수 있는 이점들을 정리해보면 다음과 같았다.
 
 #### SPA 개발
 
-Gatsby를 사용하면 [GraphQL](https://graphql.org/)과 [React](https://reactjs.org/)로 SPA(Single Page Application) 개발이 가능하다. GraphQL은 데이터 소스로부터 데이터를 가져오는 역할을 하며, Gatsby에서 [GraphQL 쉽게 사용할 수 있는 방법을 제공]((https://www.gatsbyjs.org/docs/static-query/))한다. 또한 React를 내장하고 있어 컴포넌트 개발이 가능하다. 일반적인 React 앱을 만들 때와 동일한 환경으로 개발할 수 있다.
+Gatsby를 사용하면 [GraphQL](https://graphql.org/)과 [React](https://reactjs.org/)로 SPA(Single Page Application) 개발이 가능하다. GraphQL은 데이터 소스로부터 데이터를 가져오는 역할을 하며, Gatsby에서 [GraphQL 쉽게 사용할 수 있는 방법을 제공](https://www.gatsbyjs.org/docs/static-query/)한다. 또한 React를 내장하고 있어 컴포넌트 개발이 가능하다. 일반적인 React 앱을 만들 때와 동일한 환경으로 개발할 수 있다.
 
 #### 다양한 플러그인 지원
 
