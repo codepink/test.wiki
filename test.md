@@ -101,7 +101,7 @@ SPA로 개발된 사이트는 빌드되는 동안 접근할 수 있는 경로에
 
 ## TOAST UI Doc을 사용해야 하는 이유
 
-TOAST UI Doc은 JSDoc Template의 기능적인 장점에 업그레이드 된 디자인이 더해진 문서화 도구이다. TOAST UI Doc은 단순히 자바스크립트 API 문서의 역할만 하지 않는다. 지금부터는 TOAST UI Doc을 자세히 들여다보면서, TOAST UI Doc이 제공하는 멋진 기능들을 소개하겠다.
+TOAST UI Doc은 JSDoc Template의 기능적인 장점을 살리면서 한층 업그레이드 된 디자인이 더해진 문서화 도구이다. TOAST UI Doc은 단순히 자바스크립트 API 문서의 역할만 하지 않는다. 지금부터는 TOAST UI Doc을 자세히 들여다보면서, TOAST UI Doc이 제공하는 멋진 기능들을 소개하겠다.
 
 ### Awesome! 디자인
 
