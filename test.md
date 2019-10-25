@@ -107,7 +107,7 @@ TOAST UI Doc은 JSDoc Template의 기능적인 장점에 업그레이드 된 디
 
 API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 설계되어 있어야 한다. TOAST UI Doc은 이러한 사항들을 고려하여 효과적으로 API를 보여줄 수 있도록 디자인에 신경썼다.
 
-다음은 실제로 [TOAST UI Grid](https://github.com/nhn/tui.grid)의 API 문서에 TOAST UI Doc을 적용한 모습이다. JSDoc Template이나 [documentation.js 템플릿](http://documentation.js.org/html-example/)와 비교하면, TOAST UI Doc을 사용했을 때 API 정보가 훨씬 더 눈에 잘 들어오지 않는가?
+다음은 실제로 [TOAST UI Grid](https://github.com/nhn/tui.grid)의 API 문서에 TOAST UI Doc을 적용한 모습이다. JSDoc Template이나 [documentation.js 템플릿](http://documentation.js.org/html-example/)와 비교했을 때, TOAST UI Doc으로 만들어진 문서에서 API 정보가 훨씬 더 눈에 잘 들어올 것이다.
 
 ![스크린샷 2019-10-25 오전 11 07 08](https://user-images.githubusercontent.com/4476469/67537728-a2d9c500-f717-11e9-9351-9512cad574a3.png)
 
@@ -138,13 +138,13 @@ TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 �
 
 #### 명확한 파라미터 노출 방식
 
-클래스 인스턴스를 생성하거나 메서드를 호출할 때 사용되는 파라미터는 API 정보 중에 가장 중요하다. 파라미터가 객체 타입이면서 하위 프로퍼티의 뎁스가 깊은 경우에는 문서 안에서 정보를 한 눈에 알아보기 어렵다. 이 문제를 해결하기 위한 방법으로, TOAST UI Doc에서는 다중 테이블을 사용하여 파라미터 정보를 보여준다. 또한 옵셔널(optional) 및 기본값은 테이블 컬럼을 사용하는 대신 `[foo]`, `bar = 0`과 같이 구문을 사용하고, 타입(`number`, `boolean`, `string`, `array`, `object`, `function`, 그 외 참조 타입)마다 다른 색상을 사용하여 파라미터를 쉽게 구분할 수 있도록 도와준다.
+클래스 인스턴스를 생성하거나 메서드를 호출할 때 사용되는 파라미터는 API 정보 중에 가장 중요하다. 파라미터가 객체 타입이면서 하위 프로퍼티의 뎁스가 깊은 경우에는 문서 안에서 정보를 한 눈에 알아보기 어렵다. 이러한 문제를 해결하기 위해 TOAST UI Doc에서는 다중 테이블을 사용하여 파라미터 정보를 보여준다. 또한 옵셔널(optional) 및 기본값은 테이블 컬럼을 사용하는 대신 `[foo]`, `bar = 0`과 같이 구문을 사용하고, 타입(`number`, `boolean`, `string`, `array`, `object`, `function`, 그 외 참조 타입)마다 다른 색상을 사용하여 파라미터를 쉽게 구분할 수 있도록 도와준다.
 
 ![스크린샷 2019-10-25 오후 12 13 33](https://user-images.githubusercontent.com/4476469/67540606-e71d9300-f720-11e9-8661-f6fe1087f4fe.png)
 
 #### 다양한 강조 기능
 
-이 외에도 코드 하이라이팅, LNB 선택 메뉴 표시, 아이콘을 사용한 API 상태 표시 등 사소하게 지나칠 수 있는 요소도 잘 강조될 수 있도록 신경썼다.
+이 외에도 **예제 코드 하이라이팅**, **LNB 선택 메뉴 표시**, **아이콘을 사용한 API 상태 표시** 등 다양한 강조 기능을 통해 사소하게 지나칠 수 있는 요소도 잘 보여질 수 있도록 디자인에 신경썼다.
 
 ![스크린샷 2019-10-25 오후 6 00 01](https://user-images.githubusercontent.com/4476469/67558148-662abf80-f751-11e9-9415-f5ae3d86e47e.png)
 
