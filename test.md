@@ -12,7 +12,7 @@ TOAST UI Doc이 출시되기 전까지, TOAST UI의 제품들은 API 문서를 �
 
 ![01-tui-jsdoc-template-structure](https://user-images.githubusercontent.com/4476469/67179395-242c1180-f411-11e9-9714-01033184fe72.png)
 
-JSDoc Template는 문서화 도구가 아니라 'JSDoc 문서 템플릿'이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. [JSDoc 설정 파일에서 템플릿으로 `tui-jsdoc-template`을 지정](https://jsdoc.app/about-configuring-default-template.html)하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)를 사용하게 된다. JSDoc Template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
+JSDoc Template는 문서화 도구가 아니라 **JSDoc 문서 템플릿** 이다. JSDoc은 자바스크립트에서 주석을 파싱하고, 파싱된 데이터에 템플릿을 입혀 HTML 파일을 생성한다. [JSDoc 설정 파일에서 템플릿으로 `tui-jsdoc-template`을 지정](https://jsdoc.app/about-configuring-default-template.html)하면, [기본 템플릿](https://cancerberosgx.github.io/jsdoc-templates-demo/demo/default/Environment.html) 대신 [TOAST UI에서 개발한 템플릿](https://nhn.github.io/tui.jsdoc-template/latest/)를 사용하게 된다. JSDoc Template 데모 페이지에서 본 LNB(탭, 검색, 토글 메뉴 등), Examples 페이지 등은 JSDoc을 확장해 만든 추가 기능들이다.
 
 JSDoc Template는 기본 템플릿보다 다양한 기능을 제공한다는 점에서 좋은 반응을 얻었지만(JSDoc 깃헙 리드미에 링크되기도 했다), *가독성이 떨어져서 API를 보기 힘들다* 는 의견이 종종 제보되었다. 우리는 이 문제를 해결하기 위해 JSDoc Template의 디자인을 개선하기로 했다.
 
