@@ -58,7 +58,7 @@ documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. docum
 
 남은 일은 어떤 정적 사이트 생성기를 사용할지 결정하는 것이다. [Gatsby](https://www.gatsbyjs.org/)와 [Docusaurus](https://docusaurus.io)가 후보에 올랐다. 둘 다 컨트리뷰션이 굉장히 활발한 오픈 소스로, 템플릿을 만들 때 React를 사용하여 컴포넌트 개발이 가능하다. 또한 CLI 및 옵션 설정으로 페이지 생성과 배포가 쉬운 점이 공통된 장점으로 꼽힌다.
 
-Docusaurus가 Gatsby 보다 문서 버전 관리 및 CI 설정이 용이해서 문서화 도구로 더 적합해 보였지만 UI 확장에 제한이 많았다. 예를 들어 LNB, 헤더는 리액트 컴포넌트로 개발하는 대신 옵션으로 설정해야 했다(여전히 _템플릿이 존재_ 했다). 그리고 가장 큰 문제로, 문서 내에서 사용되는 데이터가 마크다운만 가능하기 때문에 원하는 디자인으로 문서를 만들기 어려웠다.
+Docusaurus가 Gatsby 보다 문서 버전 관리 및 CI 설정이 용이해서 문서화 도구로 더 적합해 보였지만 UI 확장에 제한이 많았다. 예를 들어 LNB, 헤더는 리액트 컴포넌트로 개발하는 대신 옵션으로 설정해야 했다(여전히 _템플릿의 장벽이 존재_ 했다). 그리고 가장 큰 문제로, 문서 내에서 사용되는 데이터가 마크다운만 가능하기 때문에 원하는 디자인으로 문서를 만들기 어려웠다.
 
 이에 반해 Gatsby는 우리가 구현하려는 기능들을 모두 가능하게 만들었다. 아래 이미지는 Gatsby의 워크플로우를 보여주는데, 전체적인 흐름은 다른 정적 사이트 생성기와 차이가 없어 보이지만 사용된 기술 스택만큼은 그 어느 도구보다도 강력하다.
 
@@ -105,36 +105,40 @@ TOAST UI Doc은 JSDoc Template의 기능적인 장점에 업그레이드 된 디
 
 ### Awesome! 디자인
 
-API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 고려되어 있어야 한다. TOAST UI Doc은 이러한 사항들이 고려된 디자인을 제공한다.
+API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 설계되어 있어야 한다. TOAST UI Doc은 이러한 사항들을 고려하여 효과적으로 API를 보여줄 수 있도록 디자인에 신경썼다.
 
-가독성을 위해 세부적인 요소에도 신경을 썼다.
+다음은 실제로 [TOAST UI Grid](https://github.com/nhn/tui.grid)의 API 문서에 TOAST UI Doc을 적용한 모습이다. JSDoc Template이나 [documentation.js 템플릿](http://documentation.js.org/html-example/)와 비교하면, TOAST UI Doc을 사용했을 때 API 정보가 훨씬 더 눈에 잘 들어오지 않는가?
 
-TOAST UI Doc은 작은 요소들 하나도 API 정보가 잘 드러날 수 있도록 
+![스크린샷 2019-10-25 오전 11 07 08](https://user-images.githubusercontent.com/4476469/67537728-a2d9c500-f717-11e9-9351-9512cad574a3.png)
 
+![스크린샷 2019-10-25 오전 11 06 38](https://user-images.githubusercontent.com/4476469/67537734-a79e7900-f717-11e9-941b-bfd1a66455e1.png)
 
+TOAST UI Doc에서는 다음과 같은 요소들이 가독성을 높여준다.
 
+#### 세분화 된 LNB 메뉴 구성
 
-### 개선된 디자인으로 높은 가독성 제공
+TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 내 각 페이지로 이동하는 것이 주요 기능이지만 이보다 더 중요한 기능이 있다. LNB 메뉴를 통해서 현재 _라이브러리에서 사용하고 있는 구현체의 종류와 각 구현체의 API 정보를 파악_ 할 수 있다. TOAST UI Doc은 **7가지 구현체** 와 **5가지 API 타입** 을 제공하며, 코드에 정의된 JSDoc 정보에 따라 LNB 메뉴가 구성된다. 
 
-TOAST UI Doc이 만들어진 계기는 가독성 문제로 인한 디자인 개선에서 시작되었다. 아래 이미지는 [TOAST UI Grid](https://ui.toast.com/tui-grid/)의 문서에 TOAST UI Doc 사용 전후를 비교한 것이다. 차이가 느껴지는가? JSDoc Template를 사용했을 때보다 API 정보가 잘 정리된 상태로 보인다.
+* 7가지 구현체 (메인 메뉴)
+  * MODULES
+  * EXTERNALS
+  * CLASSES
+  * NAMESPACES
+  * MIXINS
+  * TYPEDEF
+* 5가지 API 타입 (서브 메뉴)
+  * EXTENDS
+  * MIXES
+  * STATIC PROPERTIES
+  * STATIC METHODS
+  * INSTANCE METHODS
+  * EVENTS
 
-* TOAST UI JSDoc Template 사용
+이렇게 LNB를 통해 클래스/모듈 구분, 인스턴스/스태틱 메서드 구분, 믹스인/상속 정보 등을 바로 확인할 수 있다.
 
-![06-tui-grid-before](https://user-images.githubusercontent.com/4476469/67179403-255d3e80-f411-11e9-81ea-9bf73f12cbea.png)
+#### 테이블을 사용한 파라미터 정보 노출 방식
 
-* TOAST UI Doc 사용
-
-![07-tui-grid-after](https://user-images.githubusercontent.com/4476469/67179405-255d3e80-f411-11e9-8427-940d1e06af73.png)
-
-API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 고려되어 있어야 한다. TOAST UI Doc에서 몇 가지 기능들이 변경되고 추가되었다.
-
-#### LNB 메뉴 카테고리 세분화
-
-LNB 메뉴는 구현체 종류와 각 구현체의 멤버 종류에 따라 분류된다. TOAST UI Doc은 [7가지 메인 메뉴와 5가지 서브 메뉴](https://github.com/nhn/toast-ui.doc#api-page)로 구성되어 있다. 서브 메뉴의 카테고리를 세분화하여 LNB에서 인스턴스/스태틱 메서드, 상속 클래스 정보를 바로 확인할 수 있다.
-
-![08-lnb](https://user-images.githubusercontent.com/4476469/67179406-255d3e80-f411-11e9-8520-214a6b1f76c1.png)
-
-#### 파라미터 정보 노출 방식
+클래스나 메서드
 
 파라미터와 프로퍼티 정보를 테이블 형태로 보여준다. 옵셔널, 기본값은 컬럼을 사용하는 대신 `[foo]`, `bar = 0`과 같이 타입 컬럼에서 구문으로 표시하여 노출 정보를 간소화했다. 또한 타입을 색상으로 구분하여 가독성을 높였다.
 
