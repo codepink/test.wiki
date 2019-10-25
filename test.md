@@ -146,7 +146,8 @@ TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 �
 
 이 외에도 **예제 코드 하이라이팅**, **LNB 선택 메뉴 표시**, **아이콘을 사용한 API 상태 표시** 등 다양한 강조 기능을 통해 사소하게 지나칠 수 있는 요소도 잘 보여질 수 있도록 디자인에 신경썼다.
 
-![스크린샷 2019-10-25 오후 6 00 01](https://user-images.githubusercontent.com/4476469/67558148-662abf80-f751-11e9-9415-f5ae3d86e47e.png)
+![스크린샷 2019-10-25 오후 6 18 27](https://user-images.githubusercontent.com/4476469/67559426-e8b47e80-f753-11e9-8bac-30db5c884cab.png)
+
 
 
 ### Examples 페이지
