@@ -149,12 +149,16 @@ TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 �
 ![스크린샷 2019-10-25 오후 6 18 27](https://user-images.githubusercontent.com/4476469/67559426-e8b47e80-f753-11e9-8bac-30db5c884cab.png)
 
 
-
 ### Examples 페이지
 
 
 
 ### 검색
+
+TOAST UI Doc은 문서 내에 있는 API를 검색할 수 있도록 검색 기능을 제공한다. LNB 상단에 위치한 검색바를 통해서 문서 내에 있는 모든 API와 Examples 페이지 목록을 검색할 수 있다. 키워드 자동 완성을 지원해 편하게 검색할 수 있다.
+
+ 
+
 
 ### 깃헙 퍼머넌트 링크
 
