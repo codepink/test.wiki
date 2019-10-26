@@ -84,15 +84,15 @@ Gatsby를 사용하면 [GraphQL](https://graphql.org/)과 [React](https://reactj
 
 SPA로 개발된 사이트는 빌드되는 동안 접근할 수 있는 경로에 대해 서버 렌더링 된 페이지를 만들어낸다. 이런 과정으로 정적 사이트가 만들어지고, SPA를 지원하지 않는 깃헙 페이지에도 사용이 가능하다.
 
-이러한 기능들과 함께 Gatsby를 새 문서화 도구에서 사용했을 때 이점을 정리해 보면,
+Gatsby를 새 문서화 도구에서 사용했을 때 이점을 정리해보면 다음과 같았다.
 
-1. 플러그인을 사용해 documentation.js에서 파싱한 데이터를 사용할 수 있다.
+1. GraphQL과 플러그인을 사용해 데이터를 JSON으로 처리할 수 있다. 즉, documentation.js에서 파싱한 데이터를 사용할 수 있다.
 2. React 컴포넌트로 템플릿을 만들어 하나의 앱으로 깔끔하게 관리할 수 있다.
 3. 생성된 문서는 SPA이므로 전체 페이지를 리프레쉬해야 하는 다른 도구가 만든 것에 비해 사용자 경험이 더 좋다.
 
-여러 면에서 Gatsby는 새 문서화 도구에서 사용하기 아주 적합했다.
+Gatsby는 새 문서화 도구에서 요구하는 기등들을 처리하는 데 적합했다.
 
-### TOAST UI Doc의 시작
+### TOAST UI Doc의 탄생
 
 이로써 JSDoc Template을 대체하기 위한 그림이 그려졌다. documentation.js와 Gatsby의 조합과 함께 **TOAST UI Doc(패키지명: `@toast-ui/doc`)** 이라는 이름으로 새 문서화 도구를 만들 수 있게 되었다.
 
@@ -105,7 +105,7 @@ TOAST UI Doc은 JSDoc Template의 기능적인 장점을 살리면서 한층 업
 
 ### Awesome! 디자인
 
-API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 설계되어 있어야 한다. TOAST UI Doc은 이러한 사항들을 고려하여 효과적으로 API를 보여줄 수 있도록 디자인에 신경썼다.
+API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 설계되어 있어야 한다. TOAST UI Doc은 이러한 사항들을 고려하여 효과적으로 API를 보여줄 수 있도록 디자인 개선에 신경썼다.
 
 다음은 실제로 [TOAST UI Grid](https://github.com/nhn/tui.grid)의 API 문서에 TOAST UI Doc을 적용한 모습이다. JSDoc Template이나 [documentation.js 템플릿](http://documentation.js.org/html-example/)와 비교했을 때, TOAST UI Doc으로 만들어진 문서에서 API 정보가 훨씬 더 눈에 잘 들어올 것이다.
 
@@ -151,6 +151,8 @@ TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 �
 
 
 ### Examples 페이지
+
+
 
 ### 검색
 
