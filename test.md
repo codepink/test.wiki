@@ -54,7 +54,7 @@ documentation.js는 우리가 찾고 있는 모든 조건을 만족했다. docum
 
 ![04-wrapper-structure](https://user-images.githubusercontent.com/4476469/67179400-24c4a800-f411-11e9-9daf-cb089805e3e9.png)
 
-### Gatsby와 함께
+### Gatsby의 선택
 
 남은 일은 어떤 정적 사이트 생성기를 사용할지 결정하는 것이다. [Gatsby](https://www.gatsbyjs.org/)와 [Docusaurus](https://docusaurus.io)가 후보에 올랐다. 둘 다 컨트리뷰션이 굉장히 활발한 오픈 소스로, 템플릿을 만들 때 React를 사용하여 컴포넌트 개발이 가능하다. 또한 CLI 및 옵션 설정으로 페이지 생성과 배포가 쉬운 점이 공통된 장점으로 꼽힌다.
 
