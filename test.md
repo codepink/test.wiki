@@ -163,7 +163,7 @@ TOAST UI Doc은 문서 내에 있는 API를 검색할 수 있도록 검색 기�
 
 퍼머링크(Permalink)는 고유 주소(Permanent Link)의 약자로, 특정 페이지에 영구적으로 할당된 URL을 의미한다. [깃헙에서는 소스 코드에 대한 퍼머링크를 제공](https://help.github.com/en/articles/getting-permanent-links-to-files)하며, TOAST UI Doc에서는 이 퍼머링크를 통해 API 문서에서 원본 소스 코드로 연결해주는 기능을 제공한다. 각 API 영역의 오른쪽 상단에 JSDoc이 작성된 소스 코드의 파일명 및 라인 정보가 링크 형태로 표시된다. 이 링크를 클릭하면 실제 코드가 위치한 깃헙 리포지터리로 이동한다. JSDoc이 작성된 API의 세부 구현 내용을 확인할 때 유용하다.
 
-![10-permalink](https://user-images.githubusercontent.com/4476469/67179408-25f5d500-f411-11e9-860d-1ed9384ee9e8.png)
+![스크린샷 2019-10-27 오후 4 59 20](https://user-images.githubusercontent.com/4476469/67631644-77540780-f8dc-11e9-8e35-f66b674b083e.png)
 
 
 ## TOAST UI Doc 사용 방법
