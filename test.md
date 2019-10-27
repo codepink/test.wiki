@@ -103,7 +103,7 @@ Gatsby는 새 문서화 도구에서 요구하는 기등들을 처리하는 데 
 
 TOAST UI Doc은 JSDoc Template의 기능적인 장점을 살리면서 한층 업그레이드 된 디자인이 더해진 문서화 도구이다. TOAST UI Doc은 단순히 자바스크립트 API 문서의 역할만 하지 않는다. 지금부터는 TOAST UI Doc을 자세히 들여다보면서, TOAST UI Doc이 제공하는 멋진 기능들을 소개하겠다.
 
-### Awesome! 디자인
+### 어썸(Awesome)! 디자인
 
 API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 설계되어 있어야 한다. TOAST UI Doc은 이러한 사항들을 고려하여 효과적으로 API를 보여줄 수 있도록 디자인 개선에 신경썼다.
 
@@ -134,7 +134,7 @@ TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 �
   * INSTANCE METHODS
   * EVENTS
 
-이렇게 구성된 LNB를 통해 **클래스/모듈 구분**, **인스턴스/스태틱 메서드 구분**, **믹스인/상속 정보**, **커스텀 이벤트 정보** 등을 바로 확인할 수 있다.
+이렇게 구성된 LNB를 통해 _클래스/모듈 구분_, _인스턴스/스태틱 메서드 구분_, _믹스인/상속 정보_, _커스텀 이벤트 정보_ 등을 바로 확인할 수 있다.
 
 #### 깔끔한 파라미터 노출 방식
 
@@ -149,19 +149,19 @@ TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 �
 ![스크린샷 2019-10-25 오후 6 18 27](https://user-images.githubusercontent.com/4476469/67559426-e8b47e80-f753-11e9-8bac-30db5c884cab.png)
 
 
-### Examples 페이지
+### Examples 페이지로 라이브러리 맛보기
 
 
 
-### 검색
+### 검색 기능으로 빠르게 API 찾기
 
 TOAST UI Doc은 문서 내에 있는 API를 검색할 수 있도록 검색 기능을 제공한다. LNB 상단에 위치한 검색바를 통해서 문서 내에 있는 모든 API와 Examples 페이지 목록 검색이 가능하다. 검색바에 키워드를 입력하면 검색 목록이 노출되고, _검색어 자동 완성 기능을 지원_ 하여 빠르고 편리하게 검색할 수 있다.
- 
 
+![]() 
 
-### 깃헙 퍼머넌트 링크
+### 퍼머링크로 코드 참조하기
 
-[깃헙 퍼머넌트 링크](https://help.github.com/en/articles/getting-permanent-links-to-files)는 각 API 정보 영역의 오른쪽 상단에 노출되며, JSDoc이 작성된 파일과 위치를 깃헙 리포지터리로 링크해준다. JSDoc이 작성된 API 구현 코드를 확인할 때 유용하다.
+퍼머링크(Permalink)는 고유 주소(Permanent Link)의 약자로, 특정 페이지에 영구적으로 할당된 URL을 의미한다. [깃헙에서는 소스 코드에 대한 퍼머링크를 제공](https://help.github.com/en/articles/getting-permanent-links-to-files)하며, TOAST UI Doc에서는 이 퍼머링크를 통해 API 문서에서 원본 소스 코드로 연결해주는 기능을 제공한다. 각 API 영역의 오른쪽 상단에 JSDoc이 작성된 소스 코드의 파일명 및 라인 정보가 링크 형태로 표시된다. 이 링크를 클릭하면 실제 코드가 위치한 깃헙 리포지터리로 이동한다. JSDoc이 작성된 API의 세부 구현 내용을 확인할 때 유용하다.
 
 ![10-permalink](https://user-images.githubusercontent.com/4476469/67179408-25f5d500-f411-11e9-860d-1ed9384ee9e8.png)
 
