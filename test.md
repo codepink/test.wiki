@@ -189,7 +189,7 @@ project/
 
 ### JSDoc 작성
 
-TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서 JSDoc을 파싱하여 JSON 데이터로 가공된다. API 정보에 맞게 [JSDoc](https://jsdoc.app/index.html)을 작성한다. 아래 예제에서는 `MyDoc` 클래스와 멤버인 `getValue()` 메서드 정보가 생성될 것이다. (구현체별로 다양한 사용 방법은 [데모 코드](https://github.com/nhn/toast-ui.doc/tree/master/demo/src)를 참조한다)
+TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서 JSDoc을 파싱하여 JSON 데이터로 가공된다. API 정보에 맞게 [JSDoc](https://jsdoc.app/index.html)을 작성한다. 아래 예제에서는 `MyDoc` 클래스와 멤버인 `getValue()` 메서드 정보가 생성될 것이다. (더 많은 사용 예제는 [데모 코드](https://github.com/nhn/toast-ui.doc/tree/master/demo/src)에서 확인할 수 있다)
 
 ``` js
 /**
