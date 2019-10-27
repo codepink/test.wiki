@@ -107,7 +107,7 @@ TOAST UI Doc은 JSDoc Template의 기능적인 장점을 살리면서 한층 업
 
 API 문서의 역할은 문서를 통해 개발자가 얻고자 하는 API 정보를 쉽게 파악할 수 있어야 한다. 단순히 폰트 크기나 색상 변경만으로는 가독성 문제를 해결하지 못한다. API 종류에 따라 어떻게 효과적으로 보여줄지 UI도 잘 설계되어 있어야 한다. TOAST UI Doc은 이러한 사항들을 고려하여 효과적으로 API를 보여줄 수 있도록 디자인 개선에 신경썼다.
 
-다음은 실제로 [TOAST UI Grid](https://github.com/nhn/tui.grid)의 API 문서에 TOAST UI Doc을 적용한 모습이다. JSDoc Template이나 [documentation.js 템플릿](http://documentation.js.org/html-example/)과 비교했을 때, TOAST UI Doc으로 만들어진 문서에서 API 정보가 훨씬 더 눈에 잘 들어올 것이다.
+다음은 실제로 [TOAST UI Grid](https://github.com/nhn/tui.grid)의 API 문서에 TOAST UI Doc을 적용한 모습이다. 이전에 사용했던 JSDoc Template이나 [documentation.js 템플릿](http://documentation.js.org/html-example/)과 비교했을 때, TOAST UI Doc으로 만들어진 문서에서 API 정보가 훨씬 더 눈에 잘 들어올 것이다.
 
 ![스크린샷 2019-10-25 오전 11 07 08](https://user-images.githubusercontent.com/4476469/67537728-a2d9c500-f717-11e9-9351-9512cad574a3.png)
 
