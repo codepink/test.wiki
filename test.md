@@ -197,6 +197,10 @@ TOAST UI Doc이 실행되면 documentation.js는 자바스크립트 파일에서
  */
 class MyDoc {
   constructor() {
+    /**
+     * @type {string}
+     * @private
+     */
     this.title = 'Hello TOAST UI Doc!';
   }
 
