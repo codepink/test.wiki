@@ -149,7 +149,7 @@ TOAST UI Doc의 LNB는 중추 역할을 한다. LNB 메뉴를 통해서 문서 �
 ![스크린샷 2019-10-25 오후 6 18 27](https://user-images.githubusercontent.com/4476469/67559426-e8b47e80-f753-11e9-8bac-30db5c884cab.png)
 
 
-### Examples 페이지로 라이브러리 맛보기
+### 라이브러리 놀이터 - Examples 페이지
 
 
 
